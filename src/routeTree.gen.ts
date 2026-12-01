@@ -49,6 +49,8 @@ import { Route as ModelsIndexRouteImport } from './routes/models.index'
 import { Route as ModelsCodeRouteImport } from './routes/models.$code'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsSummer2027RouteImport } from './routes/products.summer-2027'
 import { Route as SectorsIndexRouteImport } from './routes/sectors.index'
 import { Route as SectorsSectorRouteImport } from './routes/sectors.$sector'
 import { Route as GlobalMarketsSectorIndexRouteImport } from './routes/global-markets.$sector.index'
@@ -254,6 +256,16 @@ const NewsSlugRoute = NewsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => NewsRoute,
 } as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProductsRoute,
+} as any)
+const ProductsSummer2027Route = ProductsSummer2027RouteImport.update({
+  id: '/summer-2027',
+  path: '/summer-2027',
+  getParentRoute: () => ProductsRoute,
+} as any)
 const SectorsIndexRoute = SectorsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -292,7 +304,7 @@ export interface FileRoutesByFullPath {
   '/models': typeof ModelsRouteWithChildren
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
-  '/products': typeof ProductsRoute
+  '/products': typeof ProductsRouteWithChildren
   '/request-consultation': typeof RequestConsultationRoute
   '/sectors': typeof SectorsRouteWithChildren
   '/services': typeof ServicesRoute
@@ -311,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/join/sustainability': typeof JoinSustainabilityRoute
   '/models/$code': typeof ModelsCodeRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/products/summer-2027': typeof ProductsSummer2027Route
   '/sectors/$sector': typeof SectorsSectorRoute
   '/admin/': typeof AdminIndexRoute
   '/contact/': typeof ContactIndexRoute
@@ -318,6 +331,7 @@ export interface FileRoutesByFullPath {
   '/join/': typeof JoinIndexRoute
   '/models/': typeof ModelsIndexRoute
   '/news/': typeof NewsIndexRoute
+  '/products/': typeof ProductsIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/global-markets/$sector/$slug': typeof GlobalMarketsSectorSlugRoute
   '/global-markets/$sector/': typeof GlobalMarketsSectorIndexRoute
@@ -332,7 +346,6 @@ export interface FileRoutesByTo {
   '/how-we-manufacture': typeof HowWeManufactureRoute
   '/investor-relations': typeof InvestorRelationsRoute
   '/partners': typeof PartnersRoute
-  '/products': typeof ProductsRoute
   '/request-consultation': typeof RequestConsultationRoute
   '/services': typeof ServicesRoute
   '/submit-opportunity': typeof SubmitOpportunityRoute
@@ -349,6 +362,7 @@ export interface FileRoutesByTo {
   '/join/sustainability': typeof JoinSustainabilityRoute
   '/models/$code': typeof ModelsCodeRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/products/summer-2027': typeof ProductsSummer2027Route
   '/sectors/$sector': typeof SectorsSectorRoute
   '/admin': typeof AdminIndexRoute
   '/contact': typeof ContactIndexRoute
@@ -356,6 +370,7 @@ export interface FileRoutesByTo {
   '/join': typeof JoinIndexRoute
   '/models': typeof ModelsIndexRoute
   '/news': typeof NewsIndexRoute
+  '/products': typeof ProductsIndexRoute
   '/sectors': typeof SectorsIndexRoute
   '/global-markets/$sector/$slug': typeof GlobalMarketsSectorSlugRoute
   '/global-markets/$sector': typeof GlobalMarketsSectorIndexRoute
@@ -377,7 +392,7 @@ export interface FileRoutesById {
   '/models': typeof ModelsRouteWithChildren
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
-  '/products': typeof ProductsRoute
+  '/products': typeof ProductsRouteWithChildren
   '/request-consultation': typeof RequestConsultationRoute
   '/sectors': typeof SectorsRouteWithChildren
   '/services': typeof ServicesRoute
@@ -396,6 +411,7 @@ export interface FileRoutesById {
   '/join/sustainability': typeof JoinSustainabilityRoute
   '/models/$code': typeof ModelsCodeRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/products/summer-2027': typeof ProductsSummer2027Route
   '/sectors/$sector': typeof SectorsSectorRoute
   '/admin/': typeof AdminIndexRoute
   '/contact/': typeof ContactIndexRoute
@@ -403,6 +419,7 @@ export interface FileRoutesById {
   '/join/': typeof JoinIndexRoute
   '/models/': typeof ModelsIndexRoute
   '/news/': typeof NewsIndexRoute
+  '/products/': typeof ProductsIndexRoute
   '/sectors/': typeof SectorsIndexRoute
   '/global-markets/$sector/$slug': typeof GlobalMarketsSectorSlugRoute
   '/global-markets/$sector/': typeof GlobalMarketsSectorIndexRoute
@@ -444,6 +461,7 @@ export interface FileRouteTypes {
     | '/join/sustainability'
     | '/models/$code'
     | '/news/$slug'
+    | '/products/summer-2027'
     | '/sectors/$sector'
     | '/admin/'
     | '/contact/'
@@ -451,6 +469,7 @@ export interface FileRouteTypes {
     | '/join/'
     | '/models/'
     | '/news/'
+    | '/products/'
     | '/sectors/'
     | '/global-markets/$sector/$slug'
     | '/global-markets/$sector/'
@@ -465,7 +484,6 @@ export interface FileRouteTypes {
     | '/how-we-manufacture'
     | '/investor-relations'
     | '/partners'
-    | '/products'
     | '/request-consultation'
     | '/services'
     | '/submit-opportunity'
@@ -482,6 +500,7 @@ export interface FileRouteTypes {
     | '/join/sustainability'
     | '/models/$code'
     | '/news/$slug'
+    | '/products/summer-2027'
     | '/sectors/$sector'
     | '/admin'
     | '/contact'
@@ -489,6 +508,7 @@ export interface FileRouteTypes {
     | '/join'
     | '/models'
     | '/news'
+    | '/products'
     | '/sectors'
     | '/global-markets/$sector/$slug'
     | '/global-markets/$sector'
@@ -528,6 +548,7 @@ export interface FileRouteTypes {
     | '/join/sustainability'
     | '/models/$code'
     | '/news/$slug'
+    | '/products/summer-2027'
     | '/sectors/$sector'
     | '/admin/'
     | '/contact/'
@@ -535,6 +556,7 @@ export interface FileRouteTypes {
     | '/join/'
     | '/models/'
     | '/news/'
+    | '/products/'
     | '/sectors/'
     | '/global-markets/$sector/$slug'
     | '/global-markets/$sector/'
@@ -556,7 +578,7 @@ export interface RootRouteChildren {
   ModelsRoute: typeof ModelsRouteWithChildren
   NewsRoute: typeof NewsRouteWithChildren
   PartnersRoute: typeof PartnersRoute
-  ProductsRoute: typeof ProductsRoute
+  ProductsRoute: typeof ProductsRouteWithChildren
   RequestConsultationRoute: typeof RequestConsultationRoute
   SectorsRoute: typeof SectorsRouteWithChildren
   ServicesRoute: typeof ServicesRoute
@@ -846,6 +868,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsSlugRouteImport
       parentRoute: typeof NewsRoute
     }
+    '/products/': {
+      id: '/products/'
+      path: '/'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof ProductsRoute
+    }
+    '/products/summer-2027': {
+      id: '/products/summer-2027'
+      path: '/summer-2027'
+      fullPath: '/products/summer-2027'
+      preLoaderRoute: typeof ProductsSummer2027RouteImport
+      parentRoute: typeof ProductsRoute
+    }
     '/sectors/': {
       id: '/sectors/'
       path: '/'
@@ -980,6 +1016,20 @@ const NewsRouteChildren: NewsRouteChildren = {
 
 const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
 
+interface ProductsRouteChildren {
+  ProductsSummer2027Route: typeof ProductsSummer2027Route
+  ProductsIndexRoute: typeof ProductsIndexRoute
+}
+
+const ProductsRouteChildren: ProductsRouteChildren = {
+  ProductsSummer2027Route: ProductsSummer2027Route,
+  ProductsIndexRoute: ProductsIndexRoute,
+}
+
+const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
+  ProductsRouteChildren,
+)
+
 interface SectorsRouteChildren {
   SectorsSectorRoute: typeof SectorsSectorRoute
   SectorsIndexRoute: typeof SectorsIndexRoute
@@ -1009,7 +1059,7 @@ const rootRouteChildren: RootRouteChildren = {
   ModelsRoute: ModelsRouteWithChildren,
   NewsRoute: NewsRouteWithChildren,
   PartnersRoute: PartnersRoute,
-  ProductsRoute: ProductsRoute,
+  ProductsRoute: ProductsRouteWithChildren,
   RequestConsultationRoute: RequestConsultationRoute,
   SectorsRoute: SectorsRouteWithChildren,
   ServicesRoute: ServicesRoute,

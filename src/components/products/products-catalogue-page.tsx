@@ -604,7 +604,35 @@ export function ProductsCataloguePage() {
 
         {/* Content Section: Apparel vs Food */}
         {selectedProductDivision === "apparel" ? (
-          selectedProductCategory === "all" && !productSearchQuery.trim() ? (
+          <div className="space-y-8">
+            {/* Featured Seasonal Collection Banner */}
+            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-stone-950 via-stone-900 to-stone-950 text-white border border-amber-500/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden group">
+              <div className="absolute inset-0 bg-[radial-gradient(#d6b185_1px,transparent_1px)] [background-size:20px_20px] opacity-15 pointer-events-none" />
+              <div className="relative z-10 max-w-xl">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-3 border border-amber-500/40">
+                  <span className="size-2 rounded-full bg-amber-400 animate-pulse" />
+                  <span>{ar ? "تشكيلة موسمية جديدة · صيف 2027" : "New Seasonal Collection · Summer 2027"}</span>
+                  <span className="font-mono text-amber-200">100 Designs / 20,000 Pcs</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mb-2 tracking-tight">
+                  {ar ? "تشكيلة صيف 2027 — ملابس نسائية منزلية وأطفال" : "Summer 2027 Collection — Women's Homewear & Kidswear"}
+                </h3>
+                <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                  {ar
+                    ? "استعرض 100 تصميم حصري مطور وفق دراسات السوق التخطيطية وقدرات التصنيع المعتمدة، مع مواصفات الخامات ونموذج طلب التسعير B2B."
+                    : "Explore 100 curated seasonal designs engineered through market analytics, verified fabric sourcing, and export-grade production lines."}
+                </p>
+              </div>
+              <Link
+                to="/products/summer-2027"
+                className="relative z-10 shrink-0 py-3.5 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm sm:text-base transition-all shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 flex items-center gap-2 cursor-pointer"
+              >
+                <span>{ar ? "استكشف تشكيلة صيف 2027" : "Explore Summer 2027"}</span>
+                <ArrowRight className="size-4 rtl:rotate-180" />
+              </Link>
+            </div>
+
+            {selectedProductCategory === "all" && !productSearchQuery.trim() ? (
             <div className="space-y-12">
               {apparelSections.map((sec, secIdx) => (
                 <div key={sec.key} className="space-y-6">
@@ -663,8 +691,9 @@ export function ProductsCataloguePage() {
                 {ar ? "جرّب تغيير كلمات البحث أو اختيار فئة أخرى." : "Try adjusting your search query or selecting another category."}
               </p>
             </div>
-          )
-        ) : (
+          )}
+        </div>
+      ) : (
           /* Food Division: Render Category Cards with Dropdown Varieties List (NO individual images) */
           searchedFoodCategories.length > 0 ? (
             <div className="space-y-10">

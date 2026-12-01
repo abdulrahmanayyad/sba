@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad-K-036" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF4" />
+      <stop offset="100%" stop-color="#D8DEE9" />
+    </linearGradient>
+    <radialGradient id="glow-K-036" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#D8DEE9" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid-K-036" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#4C566A" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="500" fill="url(#grad-K-036)" rx="16"/>
+  <rect width="400" height="500" fill="url(#glow-K-036)" rx="16"/>
+  <rect width="400" height="500" fill="url(#grid-K-036)" rx="16"/>
+  
+  <!-- Subtle Border / Glass Border -->
+  <rect x="1.5" y="1.5" width="397" height="497" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- Top Brand Seal -->
+  <g transform="translate(24, 28)">
+    <text x="0" y="0" font-family="'Tajawal', 'Inter', -apple-system, sans-serif" font-size="10" font-weight="700" fill="#2E3440" letter-spacing="1.5">SAMI BIN AYYAD GROUP</text>
+    <text x="0" y="14" font-family="'Inter', sans-serif" font-size="9" font-weight="500" fill="#4C566A" letter-spacing="0.8">APPAREL MANUFACTURING · SUMMER 2027</text>
+  </g>
+
+  <!-- SKU Badge -->
+  <g transform="translate(376, 28)">
+    <rect x="-64" y="-8" width="64" height="22" rx="6" fill="#4C566A" fill-opacity="0.12"/>
+    <text x="-32" y="7" text-anchor="middle" font-family="'Inter', monospace" font-size="11" font-weight="700" fill="#2E3440">K-036</text>
+  </g>
+
+  <!-- Garment Silhouette -->
+  <g transform="translate(50, 15)">
+    
+      <!-- Two-piece set representation -->
+      <g fill="none" stroke="#4C566A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Top -->
+        <path d="M150 140 L180 160 L165 210 L185 210 L195 290 L105 290 L115 210 L135 210 L120 160 Z" fill="#D8DEE9" fill-opacity="0.6"/>
+        <!-- Collar -->
+        <path d="M135 150 Q150 170 165 150" stroke="#4C566A" stroke-width="2"/>
+        <!-- Bottom / Shorts or Pants -->
+        <path d="M110 305 L190 305 L195 380 L160 380 L150 330 L140 380 L105 380 Z" fill="#D8DEE9" fill-opacity="0.6"/>
+      </g>
+    
+  </g>
+
+  <!-- Bottom Editorial Glass Card -->
+  <g transform="translate(20, 400)">
+    <rect width="360" height="80" rx="12" fill="#ffffff" fill-opacity="0.75" filter="drop-shadow(0 4px 12px rgba(0,0,0,0.05))"/>
+    <rect width="360" height="80" rx="12" fill="none" stroke="#ffffff" stroke-width="1"/>
+    
+    <!-- Model Title (English & Arabic) -->
+    <text x="16" y="24" font-family="'Tajawal', sans-serif" font-size="13" font-weight="700" fill="#2E3440">طقم أطفال 3 قطع</text>
+    <text x="16" y="42" font-family="'Inter', sans-serif" font-size="10.5" font-weight="500" fill="#4C566A">أطقم أطفال · Classic Soft Fabric</text>
+    
+    <!-- Specs: Qty & Planned Batch -->
+    <text x="16" y="62" font-family="'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#64748B">Planned: 200 Pcs · 1 Day/Line</text>
+    
+    <!-- Concept Watermark Pill -->
+    <rect x="250" y="48" width="94" height="18" rx="4" fill="#4C566A" fill-opacity="0.15"/>
+    <text x="297" y="61" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#4C566A">CONCEPT SAMPLE</text>
+  </g>
+</svg>
