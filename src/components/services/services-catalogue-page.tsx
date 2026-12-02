@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { Reveal } from "@/components/home/reveal";
+import { ServiceIllustration } from "@/components/site/editorial-illustrations";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -258,22 +259,12 @@ export function ServicesCataloguePage() {
                   className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/20 bg-background/85 shadow-md backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_-8px_rgba(22,135,108,0.22)]"
                 >
                   <div>
-                    {/* Service Image Banner */}
+                    {/* Service Editorial Vector Illustration */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
-                      <img
-                        src={getSafeImageUrl(service.image)}
-                        alt={ar ? service.nameAr : service.nameEn}
-                        loading="lazy"
-                        onError={(e) => {
-                          const target = e.currentTarget as HTMLImageElement;
-                          if (!target.dataset.retried) {
-                            target.dataset.retried = "1";
-                            target.src = getNormalizedFallback(service.image);
-                            return;
-                          }
-                          target.src = "/placeholder.svg";
-                        }}
-                        className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      <ServiceIllustration
+                        serviceId={service.id}
+                        sector={service.sector}
+                        title={ar ? service.nameAr : service.nameEn}
                       />
                     </div>
 
@@ -381,25 +372,15 @@ export function ServicesCataloguePage() {
                 </DialogDescription>
               </DialogHeader>
 
-              {/* Service Hero Image */}
-              {activeServiceDetail.image && (
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-secondary my-4">
-                  <img
-                    src={getSafeImageUrl(activeServiceDetail.image)}
-                    alt={ar ? activeServiceDetail.nameAr : activeServiceDetail.nameEn}
-                    className="size-full object-cover"
-                    onError={(e) => {
-                      const target = e.currentTarget as HTMLImageElement;
-                      if (!target.dataset.retried) {
-                        target.dataset.retried = "1";
-                        target.src = getNormalizedFallback(activeServiceDetail.image);
-                        return;
-                      }
-                      target.src = "/placeholder.svg";
-                    }}
-                  />
-                </div>
-              )}
+              {/* Service Hero Editorial Illustration */}
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-secondary my-4">
+                <ServiceIllustration
+                  serviceId={activeServiceDetail.id}
+                  sector={activeServiceDetail.sector}
+                  title={ar ? activeServiceDetail.nameAr : activeServiceDetail.nameEn}
+                  className="size-full object-cover"
+                />
+              </div>
 
               {/* Scope of Work */}
               <div className="mt-6">

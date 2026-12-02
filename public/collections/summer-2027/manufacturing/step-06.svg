@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
+  <defs>
+    <linearGradient id="mfg-grad-06" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5F3F4" />
+      <stop offset="100%" stop-color="#C9E6E8" />
+    </linearGradient>
+    <pattern id="mfg-grid-06" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#2D7D82" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="250" fill="url(#mfg-grad-06)"/>
+  <rect width="400" height="250" fill="url(#mfg-grid-06)"/>
+  
+    <g fill="none" stroke="#2D7D82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M105 182 H295 V155 H255 V95 C255 75 240 65 215 65 H135 C120 65 115 75 115 95 V125 H155 V105 H215 V155 H105 Z" fill="#C9E6E8" fill-opacity="0.65"/>
+      <line x1="135" y1="125" x2="135" y2="152"/>
+      <line x1="95" y1="196" x2="305" y2="196" stroke-dasharray="7 5"/>
+      <rect x="190" y="45" width="18" height="20" rx="2" fill="#C9E6E8"/>
+      <circle cx="272" cy="105" r="12" fill="#C9E6E8"/>
+    </g>
+</svg>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
+  <defs>
+    <linearGradient id="mfg-grad-09" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF4" />
+      <stop offset="100%" stop-color="#D8DEE9" />
+    </linearGradient>
+    <pattern id="mfg-grid-09" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#4C566A" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="250" fill="url(#mfg-grad-09)"/>
+  <rect width="400" height="250" fill="url(#mfg-grid-09)"/>
+  
+    <g fill="none" stroke="#4C566A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M105 152 H295 L278 108 C270 92 252 84 225 84 H155" fill="#D8DEE9" fill-opacity="0.65"/>
+      <path d="M105 152 C110 120 135 106 175 106 H276"/>
+      <path d="M155 84 V68 H245" stroke-width="3.5"/>
+      <path d="M145 172 Q155 182 145 194" stroke-width="2.5"/>
+      <path d="M195 172 Q205 182 195 194" stroke-width="2.5"/>
+      <path d="M245 172 Q255 182 245 194" stroke-width="2.5"/>
+    </g>
+</svg>

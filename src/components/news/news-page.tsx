@@ -22,6 +22,7 @@ import {
   FileText
 } from "lucide-react";
 import { Reveal } from "@/components/home/reveal";
+import { NewsIllustration } from "@/components/site/editorial-illustrations";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/language-context";
 import { cn } from "@/lib/utils";
@@ -229,9 +230,10 @@ export function NewsPage() {
             <div className="group relative overflow-hidden rounded-3xl border border-white/30 bg-background/85 shadow-xl backdrop-blur-2xl transition-all duration-500 hover:-translate-y-0.5 hover:border-white/80 hover:shadow-[0_20px_48px_-12px_rgba(0,0,0,0.1)]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
                 <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-[16/11] w-full overflow-hidden bg-secondary">
-                  <img
-                    src={featuredArticle.image}
-                    alt={ar ? featuredArticle.titleAr : featuredArticle.titleEn}
+                  <NewsIllustration
+                    slug={featuredArticle.slug}
+                    category={featuredArticle.category}
+                    title={ar ? featuredArticle.titleAr : featuredArticle.titleEn}
                     className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -408,10 +410,10 @@ export function NewsPage() {
                       {/* Image Banner with Year Pill */}
                       <Link to="/news/$slug" params={{ slug: article.slug }}>
                         <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
-                          <img
-                            src={article.image}
-                            alt={ar ? article.imageAltAr || article.titleAr : article.imageAltEn || article.titleEn}
-                            loading="lazy"
+                          <NewsIllustration
+                            slug={article.slug}
+                            category={article.category}
+                            title={ar ? article.titleAr : article.titleEn}
                             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

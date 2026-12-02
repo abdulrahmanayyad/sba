@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Send, CheckCircle2, AlertCircle, FileText, MessageSquare, Phone, Building, User, Mail, Globe, Sparkles } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, FileText, MessageSquare, Phone, Building, User, Mail, Globe } from "lucide-react";
 import { useLanguage } from "@/i18n/language-context";
 import { submitCentralForm } from "@/lib/central-form-dispatch";
 import type { Summer2027Product } from "@/data/summer-2027-collection";
@@ -50,7 +50,6 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
     e.preventDefault();
     setErrorMsg(null);
 
-    // Validation
     if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
       setErrorMsg(
         ar
@@ -63,6 +62,7 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
     setIsSubmitting(true);
 
     try {
+      const trimmedCompany = form.company.trim();
       const res = await submitCentralForm({
         formType: "garment_b2b",
         formTitleEn: "Summer 2027 Commercial Quotation Request",
@@ -72,7 +72,7 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
           fullName: form.name.trim(),
           email: form.email.trim().toLowerCase(),
           phone: form.phone.trim(),
-          company: form.company.trim() || undefined,
+          ...(trimmedCompany ? { company: trimmedCompany } : {}),
           country: form.country,
         },
         details: {
@@ -82,16 +82,18 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
           message: form.message.trim(),
           collection: "Summer 2027",
         },
-        modelMeta: prefilledProduct
+        ...(prefilledProduct
           ? {
-              code: prefilledProduct.sku,
-              image: prefilledProduct.image,
-              category: prefilledProduct.categoryEn,
-              subcategory: prefilledProduct.typeEn,
-              fabric: prefilledProduct.fabricEn,
-              moq: prefilledProduct.plannedQuantity,
+              modelMeta: {
+                code: prefilledProduct.sku,
+                image: prefilledProduct.image,
+                category: prefilledProduct.categoryEn,
+                subcategory: prefilledProduct.typeEn,
+                fabric: prefilledProduct.fabricEn,
+                moq: prefilledProduct.plannedQuantity,
+              },
             }
-          : undefined,
+          : {}),
       });
 
       if (res && res.success) {
@@ -133,51 +135,47 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
   };
 
   return (
-    <section id="inquiry-section" className="py-16 md:py-24 bg-stone-900 text-white relative overflow-hidden">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#d6b185_1px,transparent_1px)] [background-size:24px_24px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container mx-auto px-4 sm:px-6 relative z-10 max-w-4xl">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
+    <section id="inquiry-section" className="py-16 md:py-24 bg-background text-foreground">
+      <div className="site-container">
+        {/* Section Header — Centered, site-wide eyebrow style */}
+        <div className="flex flex-col items-center text-center mb-12">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/80 px-3.5 py-1 text-xs font-bold tracking-wide text-foreground backdrop-blur-md mb-4">
+            <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
             <span>{ar ? "بوابة التوريد والتعاقد الرسمي" : "Official B2B Procurement Portal"}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
-            {ar ? "طلب تسعير جملة وتوريد لمجموعة صيف 2027" : "Request Summer 2027 Wholesale Quotation"}
+          <h2 className="w-full text-center font-head text-3xl sm:text-4xl font-bold text-foreground mb-3">
+            {ar ? "طلب تسعير جملة وتوريد" : "Wholesale & Supply Quotation Request"}
           </h2>
-          <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          <p className="w-full text-center text-muted-foreground text-sm sm:text-base leading-relaxed lg:whitespace-nowrap">
             {ar
-              ? "استقبل عروض أسعار تجارية رسمية، وتفاصيل تسليم دفعات الـ 200 قطعة، وجداول المقاسات المعتمدة مباشرة من إدارة قطاع الملابس الجاهزة."
-              : "Direct commercial procurement for apparel distributors, retail chains, and private-label partners across Egypt, Saudi Arabia, and regional export corridors."}
+              ? "استقبل عروض الأسعار التجارية، وتفاصيل تسليم الكميات والدفعات، وجداول المقاسات المعتمدة مباشرة من الإدارة المختصة."
+              : "Receive commercial quotations, batch delivery details, and approved size charts directly from the dedicated department."}
           </p>
         </div>
 
         {/* Success Confirmation Card */}
         {submissionResult ? (
-          <div className="p-8 sm:p-10 rounded-3xl bg-stone-800/90 border border-amber-500/40 text-center shadow-2xl backdrop-blur-md">
-            <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">
+          <div className="p-8 sm:p-10 rounded-3xl bg-background/85 border border-brand-green/40 text-center shadow-xl backdrop-blur-xl">
+            <div className="w-16 h-16 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center mx-auto mb-4 border border-brand-green/25">
               <CheckCircle2 className="w-9 h-9" />
             </div>
 
-            <h3 className="text-2xl font-bold text-white mb-2">
+            <h3 className="text-2xl font-bold text-foreground mb-2">
               {ar ? "تم تسجيل طلب عرض السعر بنجاح" : "Quotation Request Successfully Registered"}
             </h3>
 
-            <p className="text-stone-300 text-sm mb-6 max-w-lg mx-auto">
+            <p className="text-muted-foreground text-sm mb-6 max-w-lg mx-auto">
               {ar
                 ? "تم تسجيل طلبكم رسمياً وتوجيهه إلى فريق التعاقدات بقطاع الملابس الجاهزة. سيتم مراجعة الكميات ومواصفات الموديل والتواصل معكم."
                 : "Your dossier has been officially registered in our central ERP. Our garment commercial specialist will review requirements and reach out promptly."}
             </p>
 
             {/* Reference Badge */}
-            <div className="inline-block p-4 rounded-2xl bg-stone-900/90 border border-stone-700 mb-8">
-              <div className="text-xs text-stone-400 uppercase tracking-wider mb-1">
+            <div className="inline-block p-4 rounded-2xl bg-secondary/60 border border-border mb-8">
+              <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
                 {ar ? "الرقم المرجعي المعتمد للطلب:" : "Official Reference Code:"}
               </div>
-              <div className="text-2xl sm:text-3xl font-black font-mono text-amber-400 tracking-wider">
+              <div className="text-2xl sm:text-3xl font-black font-mono text-brand-green tracking-wider">
                 {submissionResult.referenceCode}
               </div>
             </div>
@@ -189,7 +187,7 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                   href={submissionResult.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20"
+                  className="w-full sm:w-auto py-3.5 px-6 rounded-full bg-brand-green hover:bg-brand-orange text-white font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-md"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>{ar ? "متابعة فورية عبر واتساب الإدارة" : "Follow Up via Official WhatsApp"}</span>
@@ -198,32 +196,32 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-stone-700 hover:bg-stone-600 text-white font-semibold text-sm transition-colors cursor-pointer"
+                className="w-full sm:w-auto py-3.5 px-6 rounded-full bg-secondary hover:bg-secondary/80 text-foreground font-semibold text-sm transition-colors cursor-pointer"
               >
                 {ar ? "إرسال استفسار أو موديل آخر" : "Submit Another Inquiry"}
               </button>
             </div>
           </div>
         ) : (
-          /* The Interactive Form */
+          /* The Interactive Form — Natural site-wide colors */
           <form
             onSubmit={handleSubmit}
-            className="p-6 sm:p-10 rounded-3xl bg-stone-800/80 border border-stone-700/80 shadow-2xl backdrop-blur-md"
+            className="p-6 sm:p-10 rounded-3xl bg-secondary/30 dark:bg-stone-900/70 border border-border/80 shadow-lg backdrop-blur-xl"
           >
             {/* Error Message */}
             {errorMsg && (
-              <div className="mb-6 p-4 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-200 text-xs sm:text-sm flex items-center gap-2.5">
-                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+              <div className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs sm:text-sm flex items-center gap-2.5">
+                <AlertCircle className="w-5 h-5 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             {/* Prefilled Product Pill Alert */}
             {prefilledProduct && (
-              <div className="mb-6 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm flex items-center justify-between">
-                <div className="flex items-center gap-2">
+              <div className="mb-6 p-3.5 rounded-xl bg-brand-green/10 border border-brand-green/30 text-foreground text-xs sm:text-sm flex items-center justify-between">
+                <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-bold">{ar ? "الموديل المحدد:" : "Selected Style:"}</span>
-                  <span className="font-mono bg-stone-900 px-2 py-0.5 rounded text-white font-bold">
+                  <span className="font-mono bg-brand-green px-2 py-0.5 rounded text-white font-bold">
                     {prefilledProduct.sku}
                   </span>
                   <span>— {ar ? prefilledProduct.nameAr : prefilledProduct.nameEn}</span>
@@ -232,7 +230,7 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                   <button
                     type="button"
                     onClick={onClearPrefilled}
-                    className="text-xs text-stone-400 hover:text-white underline cursor-pointer"
+                    className="text-xs text-muted-foreground hover:text-foreground underline cursor-pointer"
                   >
                     {ar ? "إلغاء التحديد" : "Clear"}
                   </button>
@@ -243,8 +241,8 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
               {/* Name */}
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1.5 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-amber-400" />
+                <label className="block text-xs font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-brand-green" />
                   <span>{ar ? "الاسم الكامل *" : "Full Name *"}</span>
                 </label>
                 <input
@@ -252,15 +250,15 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder={ar ? "مثال: عبد الرحمن إياد" : "e.g. John Smith"}
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                  placeholder={ar ? "مثال: عبد الرحمن عياد" : "e.g. Abdulrahman Ayyad"}
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green"
                 />
               </div>
 
               {/* Company */}
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1.5 flex items-center gap-1.5">
-                  <Building className="w-3.5 h-3.5 text-amber-400" />
+                <label className="block text-xs font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
+                  <Building className="w-3.5 h-3.5 text-brand-green" />
                   <span>{ar ? "اسم الشركة / المتجر" : "Company / Store Name"}</span>
                 </label>
                 <input
@@ -268,14 +266,14 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                   value={form.company}
                   onChange={(e) => setForm({ ...form, company: e.target.value })}
                   placeholder={ar ? "شركة أو متجر ملابس" : "Retail Brand / Distributor"}
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green"
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1.5 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-amber-400" />
+                <label className="block text-xs font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-brand-green" />
                   <span>{ar ? "البريد الإلكتروني *" : "Email Address *"}</span>
                 </label>
                 <input
@@ -284,14 +282,14 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="contact@business.com"
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green"
                 />
               </div>
 
               {/* Phone / WhatsApp */}
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1.5 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-amber-400" />
+                <label className="block text-xs font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-brand-green" />
                   <span>{ar ? "رقم الهاتف / الواتساب *" : "Phone / WhatsApp *"}</span>
                 </label>
                 <input
@@ -300,20 +298,20 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+20 100 000 0000 / +966 50 000 0000"
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green"
                 />
               </div>
 
               {/* Country */}
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1.5 flex items-center gap-1.5">
-                  <Globe className="w-3.5 h-3.5 text-amber-400" />
+                <label className="block text-xs font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-brand-green" />
                   <span>{ar ? "دولة التوريد المستهدفة:" : "Destination Country:"}</span>
                 </label>
                 <select
                   value={form.country}
                   onChange={(e) => setForm({ ...form, country: e.target.value })}
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-background border border-border text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green"
                 >
                   <option value="Egypt">{ar ? "جمهورية مصر العربية" : "Egypt"}</option>
                   <option value="Saudi Arabia">{ar ? "المملكة العربية السعودية" : "Saudi Arabia"}</option>
@@ -326,14 +324,14 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
 
               {/* Inquiry Type */}
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1.5 flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-amber-400" />
+                <label className="block text-xs font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-brand-green" />
                   <span>{ar ? "طبيعة الطلب:" : "Inquiry Nature:"}</span>
                 </label>
                 <select
                   value={form.inquiryType}
                   onChange={(e) => setForm({ ...form, inquiryType: e.target.value })}
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-background border border-border text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green"
                 >
                   <option value="wholesale_b2b">{ar ? "تجارة جملة B2B (محلات وموزعون)" : "Wholesale B2B Distribution"}</option>
                   <option value="manufacturing_contract">{ar ? "تصنيع تعاقدي خاص (Private Label)" : "Private Label Manufacturing"}</option>
@@ -344,7 +342,7 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
 
               {/* Target SKU or Collection */}
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1.5">
+                <label className="block text-xs font-semibold text-foreground mb-1.5">
                   {ar ? "كود الموديل أو القسم المطلوب:" : "Product SKU or Segment:"}
                 </label>
                 <input
@@ -352,13 +350,13 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                   value={form.sku}
                   onChange={(e) => setForm({ ...form, sku: e.target.value })}
                   placeholder={ar ? "مثال: W-001 أو تشكيلة البيجامات كاملة" : "e.g. W-001 or Full Pajama Segment"}
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green"
                 />
               </div>
 
               {/* Estimated Quantity */}
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1.5">
+                <label className="block text-xs font-semibold text-foreground mb-1.5">
                   {ar ? "الكمية التقديرية المطلوبة (الحد الأدنى 200 قطعة):" : "Estimated Quantity (Min. 200 Pcs):"}
                 </label>
                 <input
@@ -366,14 +364,14 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                   value={form.estimatedQuantity}
                   onChange={(e) => setForm({ ...form, estimatedQuantity: e.target.value })}
                   placeholder="200, 500, 1000, 20000..."
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40 font-mono"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green font-mono"
                 />
               </div>
             </div>
 
             {/* Message / Specifications */}
             <div className="mb-6">
-              <label className="block text-xs font-semibold text-stone-300 mb-1.5">
+              <label className="block text-xs font-semibold text-foreground mb-1.5">
                 {ar ? "ملاحظات إضافية ومواصفات مطلوبة:" : "Additional Specifications & Inquiries:"}
               </label>
               <textarea
@@ -385,7 +383,7 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
                     ? "اكتب أي متطلبات خاصة بخصوص التغليف أو توزيع المقاسات أو الشحن..."
                     : "Add any specific requirements regarding packaging, size distribution, or delivery schedule..."
                 }
-                className="w-full p-3.5 rounded-xl bg-stone-900/90 border border-stone-700 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40 resize-none"
+                className="w-full p-3.5 rounded-xl bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-green/30 focus:border-brand-green resize-none"
               />
             </div>
 
@@ -393,10 +391,18 @@ export function InquirySection({ prefilledProduct, onClearPrefilled }: InquirySe
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 px-8 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-stone-700 text-stone-950 font-bold text-base transition-colors flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 cursor-pointer"
+              className="w-full py-4 px-8 rounded-full bg-brand-green hover:bg-brand-orange disabled:bg-muted text-white font-bold text-base transition-all duration-300 flex items-center justify-center gap-2 shadow-md hover:-translate-y-0.5 cursor-pointer"
             >
               <Send className="w-4 h-4" />
-              <span>{isSubmitting ? (ar ? "جاري تسجيل الطلب وإصدار الكود المرجعي..." : "Registering Commercial Dossier...") : (ar ? "إرسال طلب عرض السعر الرسمي" : "Submit Official Quotation Request")}</span>
+              <span>
+                {isSubmitting
+                  ? ar
+                    ? "جاري تسجيل الطلب وإصدار الكود المرجعي..."
+                    : "Registering Commercial Dossier..."
+                  : ar
+                  ? "إرسال طلب عرض السعر الرسمي"
+                  : "Submit Official Quotation Request"}
+              </span>
             </button>
           </form>
         )}

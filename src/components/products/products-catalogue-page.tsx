@@ -15,6 +15,7 @@ import {
 
 import { Reveal } from "@/components/home/reveal";
 import { ModelsPage } from "@/components/models/models-page";
+import { ApparelProductIllustration } from "@/components/site/editorial-illustrations";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -296,27 +297,34 @@ export function ProductsCataloguePage() {
         className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/20 bg-background/85 shadow-md backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_-8px_rgba(22,135,108,0.22)]"
       >
         <div>
-          {/* Product Image — rendered across all categories */}
+          {/* Product Image — Editorial Vector Illustration for Apparel, photo for Food */}
           <div className="relative aspect-[16/11] w-full overflow-hidden bg-secondary">
-            <img
-              src={encodeURI(product.image)}
-              alt={ar ? product.nameAr : product.nameEn}
-              loading="lazy"
-              onError={(e) => {
-                const img = e.currentTarget as HTMLImageElement;
-                if (!img.dataset.retried) {
-                  img.dataset.retried = "1";
-                  const filename = product.image.split("/").pop();
-                  if (filename) {
-                    const cleanName = filename.toLowerCase().replace(/\s+-\s+/g, "-").replace(/\s+/g, "-");
-                    img.src = `/products/apparel/${cleanName}`;
-                    return;
+            {isApparel ? (
+              <ApparelProductIllustration
+                productId={product.id}
+                title={ar ? product.nameAr : product.nameEn}
+              />
+            ) : (
+              <img
+                src={encodeURI(product.image)}
+                alt={ar ? product.nameAr : product.nameEn}
+                loading="lazy"
+                onError={(e) => {
+                  const img = e.currentTarget as HTMLImageElement;
+                  if (!img.dataset.retried) {
+                    img.dataset.retried = "1";
+                    const filename = product.image.split("/").pop();
+                    if (filename) {
+                      const cleanName = filename.toLowerCase().replace(/\s+-\s+/g, "-").replace(/\s+/g, "-");
+                      img.src = `/products/apparel/${cleanName}`;
+                      return;
+                    }
                   }
-                }
-                img.src = "/placeholder.svg";
-              }}
-              className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+                  img.src = "/placeholder.svg";
+                }}
+                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            )}
           </div>
 
           {/* Content */}
@@ -902,24 +910,32 @@ export function ProductsCataloguePage() {
               </DialogHeader>
 
               <div className="mt-6 aspect-video w-full rounded-2xl overflow-hidden bg-secondary">
-                <img
-                  src={encodeURI(activeProductDetail.image)}
-                  alt={ar ? activeProductDetail.nameAr : activeProductDetail.nameEn}
-                  onError={(e) => {
-                    const img = e.currentTarget as HTMLImageElement;
-                    if (!img.dataset.retried) {
-                      img.dataset.retried = "1";
-                      const filename = activeProductDetail.image.split("/").pop();
-                      if (filename) {
-                        const cleanName = filename.toLowerCase().replace(/\s+-\s+/g, "-").replace(/\s+/g, "-");
-                        img.src = `/products/apparel/${cleanName}`;
-                        return;
+                {activeProductDetail.sector === "apparel" ? (
+                  <ApparelProductIllustration
+                    productId={activeProductDetail.id}
+                    title={ar ? activeProductDetail.nameAr : activeProductDetail.nameEn}
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={encodeURI(activeProductDetail.image)}
+                    alt={ar ? activeProductDetail.nameAr : activeProductDetail.nameEn}
+                    onError={(e) => {
+                      const img = e.currentTarget as HTMLImageElement;
+                      if (!img.dataset.retried) {
+                        img.dataset.retried = "1";
+                        const filename = activeProductDetail.image.split("/").pop();
+                        if (filename) {
+                          const cleanName = filename.toLowerCase().replace(/\s+-\s+/g, "-").replace(/\s+/g, "-");
+                          img.src = `/products/apparel/${cleanName}`;
+                          return;
+                        }
                       }
-                    }
-                    img.src = "/placeholder.svg";
-                  }}
-                  className="size-full object-cover"
-                />
+                      img.src = "/placeholder.svg";
+                    }}
+                    className="size-full object-cover"
+                  />
+                )}
               </div>
 
               <div className="mt-6 space-y-4">

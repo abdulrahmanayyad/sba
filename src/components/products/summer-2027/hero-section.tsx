@@ -1,12 +1,13 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowDown, Layers, Sparkles, FileText, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowDown, FileText } from "lucide-react";
+import { Reveal } from "@/components/home/reveal";
 import { useLanguage } from "@/i18n/language-context";
-import { summer2027Summary } from "@/data/summer-2027-collection";
 
 interface HeroSectionProps {
   onExploreClick: () => void;
   onRequestQuoteClick: () => void;
 }
+
+const HERO_BG = encodeURI("/Background/Homepage Summer 2027 Collection.jpg");
 
 export function HeroSection({ onExploreClick, onRequestQuoteClick }: HeroSectionProps) {
   const { language } = useLanguage();
@@ -15,122 +16,110 @@ export function HeroSection({ onExploreClick, onRequestQuoteClick }: HeroSection
   const metrics = [
     {
       value: "100",
-      labelAr: "موديل وتصميم حصري",
-      labelEn: "Curated Designs",
-      detailAr: "50 نسائي + 50 أطفال",
-      detailEn: "50 Women's + 50 Kids'",
+      labelAr: "موديل",
+      labelEn: "Models",
+      detailAr: "تصميم مدروس، خامات مختارة، معايير عالمية",
+      detailEn: "Considered design, selected fabrics, global standards",
     },
     {
       value: "20,000",
-      labelAr: "قطعة مخطط إنتاجها",
-      labelEn: "Planned Pieces",
-      detailAr: "200 قطعة لكل خط تصنيع",
-      detailEn: "200 Pcs per Model Batch",
+      labelAr: "قطعة",
+      labelEn: "Pieces",
+      detailAr: "200 قطعة لكل موديل",
+      detailEn: "200 pieces per model",
     },
     {
       value: "50",
-      labelAr: "تصميماً نسائياً منزلياً",
-      labelEn: "Women's Homewear",
-      detailAr: "بيجامات، أرواب، كاش مايوه",
-      detailEn: "Pajamas, Robes, Cover-ups",
+      labelAr: "موديل حريمي",
+      labelEn: "Women's Models",
+      detailAr: "بيجامات، أرواب، كاشات",
+      detailEn: "Pajamas, robes, cover-ups",
     },
     {
       value: "50",
-      labelAr: "تصميماً للأطفال والرضع",
-      labelEn: "Kids' & Babywear",
-      detailAr: "بيجامات، أطقم، شورتات، مايوه",
-      detailEn: "Sets, Rompers, Beachwear",
+      labelAr: "موديل أطفالي",
+      labelEn: "Kids' Models",
+      detailAr: "بيجامات، أطقم، شورتات",
+      detailEn: "Pajamas, sets, shorts",
     },
   ];
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28 bg-gradient-to-b from-stone-900 via-stone-900 to-stone-950 text-white">
-      {/* Background Ambience & Grid Pattern */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#d6b185_1px,transparent_1px)] [background-size:24px_24px]" />
-      <div className="absolute -top-40 -right-40 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-sky-600/10 rounded-full blur-3xl pointer-events-none" />
+    <>
+      {/* Hero with background image — same pattern as other site pages */}
+      <section className="relative w-full min-h-[calc(70svh-76px)] overflow-hidden text-white flex flex-col justify-center">
+        <img
+          src={HERO_BG}
+          alt={ar ? "تشكيلة صيف 2027 — مجموعة سامي بن عياد" : "Summer 2027 Collection — Sami Bin Ayyad Group"}
+          className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none"
+          fetchPriority="high"
+        />
+        <div className="group-hero-overlay absolute inset-0 bg-slate-950/65 backdrop-blur-[1px] pointer-events-none" />
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        {/* Breadcrumb Navigation */}
-        <div className="flex items-center gap-2 text-xs md:text-sm text-stone-400 mb-6">
-          <Link to="/" className="hover:text-amber-300 transition-colors">
-            {ar ? "الرئيسية" : "Home"}
-          </Link>
-          <span>/</span>
-          <Link to="/products" className="hover:text-amber-300 transition-colors">
-            {ar ? "المنتجات" : "Products"}
-          </Link>
-          <span>/</span>
-          <span className="text-amber-300 font-medium">
-            {ar ? "تشكيلة صيف 2027" : "Summer 2027 Collection"}
-          </span>
-        </div>
-
-        {/* Hero Top Tag / Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-800/80 border border-stone-700/60 backdrop-blur-md mb-6 shadow-sm">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-          <span className="text-xs uppercase tracking-wider font-semibold text-stone-200">
-            {ar ? "قطاع الملابس الجاهزة · تشكيلة تصديرية رسمية" : "Apparel Sector · Official Export Collection"}
-          </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-          <span className="text-xs text-amber-300/90 font-mono">
-            {summer2027Summary.seasonEn}
-          </span>
-        </div>
-
-        {/* Hero Heading & Subtitles */}
-        <div className="max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-4 leading-[1.1]">
-            {ar ? "تشكيلة صيف 2027" : "Summer 2027 Collection"}
-          </h1>
-          <p className="text-xl sm:text-2xl md:text-3xl font-medium text-amber-200/90 mb-6">
-            {ar ? "ملابس نسائية منزلية & ملابس أطفال" : "Women's Homewear & Kidswear"}
-          </p>
-          <p className="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed mb-10 font-normal">
-            {ar
-              ? "تشكيلة موسمية متكاملة طُورت استناداً إلى دراسات السوق والتخطيط الإنتاجي الدقيق وانتقاء أجود الخامات المريحة، مع قدرات تصنيع متقدمة تلبي متطلبات التوريد والتجارة الدولية."
-              : "A curated seasonal collection developed through market research, product planning, material selection, and manufacturing capabilities tailored for regional and international wholesale distribution."}
-          </p>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-4 mb-16">
-          <button
-            onClick={onExploreClick}
-            className="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm md:text-base transition-all duration-200 shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 flex items-center gap-2 group cursor-pointer"
-          >
-            <span>{ar ? "استكشف التشكيلة (100 موديل)" : "Explore Collection (100 Designs)"}</span>
-            <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
-          </button>
-          <button
-            onClick={onRequestQuoteClick}
-            className="px-7 py-3.5 rounded-xl bg-stone-800/90 hover:bg-stone-700/90 text-white border border-stone-700 font-semibold text-sm md:text-base transition-all duration-200 backdrop-blur-md flex items-center gap-2 cursor-pointer shadow-sm hover:border-amber-400/40"
-          >
-            <FileText className="w-4 h-4 text-amber-400" />
-            <span>{ar ? "طلب عرض سعر جملة" : "Request Wholesale Quotation"}</span>
-          </button>
-        </div>
-
-        {/* Key Metrics - Apple Glass Island Style */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
-          {metrics.map((m, idx) => (
-            <div
-              key={idx}
-              className="p-5 md:p-6 rounded-2xl bg-stone-800/50 border border-stone-700/50 backdrop-blur-md hover:bg-stone-800/70 transition-all duration-300 hover:border-amber-500/30 group"
-            >
-              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-amber-400 mb-1.5 font-mono tracking-tight group-hover:scale-105 transition-transform origin-left">
-                {m.value}
-              </div>
-              <div className="text-sm md:text-base font-bold text-white mb-1">
-                {ar ? m.labelAr : m.labelEn}
-              </div>
-              <div className="text-xs text-stone-400">
-                {ar ? m.detailAr : m.detailEn}
-              </div>
+        <div className="site-container relative z-10 flex min-h-[inherit] flex-col justify-center py-16 sm:py-24">
+          <Reveal>
+            {/* Page eyebrow title — site-wide style */}
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 py-1.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md shadow-md">
+              <span className="size-2 rounded-full bg-brand-orange animate-pulse" />
+              <span>{ar ? "تشكيلة صيف 2027" : "Summer 2027 Collection"}</span>
             </div>
-          ))}
+
+            <h1 className="mt-2 max-w-4xl font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-white drop-shadow-md">
+              {ar ? "تشكيلات حريمي & أطفالي" : "Women's & Kids' Collections"}
+            </h1>
+
+            <p className="mt-3.5 max-w-3xl text-sm sm:text-base leading-relaxed text-white/90 drop-shadow-sm">
+              {ar
+                ? "تشكيلة صيفية متكاملة | تصميم وتصنيع بمعايير احترافية"
+                : "A complete summer collection | Designed and manufactured to professional standards"}
+            </p>
+
+            {/* Actions */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onExploreClick}
+                className="px-6 py-3 rounded-full bg-brand-green hover:bg-brand-orange text-white font-bold text-sm transition-all duration-300 shadow-lg flex items-center gap-2 cursor-pointer"
+              >
+                <span>{ar ? "استكشف الموديلات" : "Explore Models"}</span>
+                <ArrowDown className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onRequestQuoteClick}
+                className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold text-sm transition-all duration-300 backdrop-blur-md flex items-center gap-2 cursor-pointer"
+              >
+                <FileText className="size-4" />
+                <span>{ar ? "طلب عرض سعر" : "Request a Quote"}</span>
+              </button>
+            </div>
+          </Reveal>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Key metrics — directly after the background, matching site-wide card design */}
+      <section className="w-full py-8 sm:py-10 bg-background border-b border-border/60">
+        <div className="site-container">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {metrics.map((m, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl border border-border/80 bg-background/80 p-5 sm:p-6 shadow-xs backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-brand-green/50 hover:shadow-[0_12px_28px_-6px_rgba(22,135,108,0.18)]"
+              >
+                <div className="text-3xl sm:text-4xl font-black text-brand-orange font-mono tracking-tight">
+                  {m.value}
+                </div>
+                <div className="mt-1.5 text-sm sm:text-base font-bold text-foreground font-head">
+                  {ar ? m.labelAr : m.labelEn}
+                </div>
+                <div className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                  {ar ? m.detailAr : m.detailEn}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

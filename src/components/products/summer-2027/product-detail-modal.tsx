@@ -36,29 +36,21 @@ export function ProductDetailModal({
         <div className="grid grid-cols-1 md:grid-cols-2 max-h-[85vh] overflow-y-auto">
           {/* Left Column: Image & Visual Concept */}
           <div className="bg-stone-100 dark:bg-stone-950/80 p-6 flex flex-col justify-between border-b md:border-b-0 md:border-r border-stone-200 dark:border-stone-800 relative">
-            {/* Top Badge: SKU & Concept Notice */}
+            {/* Top Badge: Green SKU */}
             <div className="flex items-center justify-between mb-4">
-              <span className="px-3 py-1 rounded-lg bg-stone-900 text-amber-300 font-mono text-xs font-bold shadow-sm">
+              <span className="px-3 py-1 rounded-md bg-brand-green text-white font-mono text-xs font-bold shadow-sm">
                 {product.sku}
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 border border-amber-300/50 text-amber-800 dark:text-amber-300 text-[11px] font-semibold">
-                {ar ? "تصور بصري معتمد" : "Official Concept Design"}
               </span>
             </div>
 
             {/* Main Visual Display */}
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-inner flex items-center justify-center p-2 mb-4">
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-inner flex items-center justify-center mb-4">
               <img
-                src={activeImageTab === "concept" || !product.secondaryImage ? product.image : product.secondaryImage}
+                src={activeImageTab === "concept" || !product.secondaryImage ? `${product.image}?v=4` : product.secondaryImage}
                 alt={ar ? product.nameAr : product.nameEn}
-                className="w-full h-full object-contain transition-all duration-300"
+                className="w-full h-full object-cover transition-all duration-300"
                 loading="lazy"
               />
-
-              {/* Watermark Notice */}
-              <div className="absolute bottom-2 inset-x-2 py-1 px-2.5 rounded-md bg-stone-900/75 backdrop-blur-md text-[10px] text-stone-200 text-center">
-                {ar ? product.conceptDisclaimerAr : product.conceptDisclaimerEn}
-              </div>
             </div>
 
             {/* Toggle between Concept and Catalog Reference (if secondary exists) */}
@@ -102,7 +94,7 @@ export function ProductDetailModal({
                   {ar ? product.typeAr : product.typeEn}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
-                  {ar ? product.plannedQuantityLabelAr : product.plannedQuantityLabelEn}
+                  {ar ? `الحد الأدنى ${product.plannedQuantityLabelAr}` : `Min. ${product.plannedQuantityLabelEn}`}
                 </span>
               </div>
 

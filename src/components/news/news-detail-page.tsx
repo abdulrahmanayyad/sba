@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { NewsIllustration } from "@/components/site/editorial-illustrations";
 import {
   ArrowLeft,
   ArrowRight,
@@ -239,9 +240,10 @@ export function NewsDetailPage({ slug }: { slug: string }) {
       <section className="site-container pb-10">
         <Reveal>
           <div className="relative aspect-[21/9] sm:aspect-[24/10] w-full overflow-hidden rounded-3xl border border-white/30 bg-secondary shadow-xl">
-            <img
-              src={article.image}
-              alt={ar ? article.imageAltAr || article.titleAr : article.imageAltEn || article.titleEn}
+            <NewsIllustration
+              slug={article.slug}
+              category={article.category}
+              title={ar ? article.titleAr : article.titleEn}
               className="size-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
