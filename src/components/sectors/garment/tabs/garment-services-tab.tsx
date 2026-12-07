@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, FileText, Sparkles } from "lucide-react";
 
 import { Reveal } from "@/components/home/reveal";
+import { ServiceIllustration } from "@/components/site/editorial-illustrations";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -59,10 +60,10 @@ export function GarmentServicesTab() {
                   <div>
                     {/* Image Banner */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
-                      <img
-                        src={service.image}
-                        alt={ar ? service.titleAr : service.titleEn}
-                        loading="lazy"
+                      <ServiceIllustration
+                        serviceId={service.id}
+                        sector="apparel"
+                        title={ar ? service.titleAr : service.titleEn}
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute top-3 start-3 bg-black/75 text-white font-mono text-xs font-bold px-2.5 py-1 rounded-lg backdrop-blur-md shadow-sm">

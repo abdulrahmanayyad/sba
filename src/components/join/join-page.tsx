@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 
 import { Reveal } from "@/components/home/reveal";
+import { PageHeroIllustration } from "@/components/site/editorial-illustrations";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/language-context";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/process-steps";
@@ -23,31 +24,39 @@ export function JoinPage({ trackId }: JoinPageProps) {
   return (
     <div className="w-full">
       {/* 1. SECTOR HERO BANNER */}
-      <section className="relative w-full overflow-hidden text-footer-foreground min-h-[50vh] sm:min-h-[58vh] flex items-center">
-        <img
-          data-clip-reveal
-          src={track.heroImage}
-          alt={ar ? track.headlineAr : track.headlineEn}
-          className="absolute inset-0 size-full object-cover object-center"
+      <section className="relative w-full overflow-hidden text-foreground border-b border-brand-green/15 min-h-[50vh] sm:min-h-[58vh] flex items-center">
+        <PageHeroIllustration
+          variant={
+            trackId === "construction"
+              ? "construction"
+              : trackId === "sustainability"
+                ? "environmental"
+                : trackId === "garment"
+                  ? "garment"
+                  : trackId === "food"
+                    ? "food"
+                    : "join"
+          }
+          title={ar ? track.headlineAr : track.headlineEn}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-footer via-footer/85 to-footer/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
 
         <div className="site-container relative w-full py-16 sm:py-24 z-10">
           <Reveal>
             {trackId !== "group" && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/80 px-3.5 py-1 text-xs font-bold tracking-wide text-foreground backdrop-blur-md mb-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-3.5 py-1 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm mb-3">
                 <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                 <span>{ar ? track.eyebrowAr : track.eyebrowEn}</span>
               </div>
             )}
 
             {((ar && track.headlineAr) || (!ar && track.headlineEn)) ? (
-              <h1 className="mt-2 max-w-4xl font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-white drop-shadow-md">
+              <h1 className="mt-2 max-w-4xl font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-slate-900">
                 {ar ? track.headlineAr : track.headlineEn}
               </h1>
             ) : null}
 
-            <p className="mt-4 max-w-3xl font-head text-sm sm:text-base font-medium leading-relaxed text-footer-foreground/90">
+            <p className="mt-4 max-w-3xl font-head text-sm sm:text-base font-medium leading-relaxed text-slate-700">
               {ar ? track.descriptionAr : track.descriptionEn}
             </p>
           </Reveal>

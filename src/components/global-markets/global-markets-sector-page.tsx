@@ -17,6 +17,7 @@ import {
   Wheat,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { GlobalMarketSectorIllustration } from "@/components/site/editorial-illustrations";
 import { APPAREL_6_SUBREGIONS_META, APPAREL_SUBREGIONS_META } from "@/lib/studies/apparel-master-studies";
 import {
   GEO_REGIONS_ORDER,
@@ -331,12 +332,12 @@ export function GlobalMarketsSectorPage({ sectorId, ar }: GlobalMarketsSectorPag
 
             <div className="lg:col-span-4 space-y-3">
               <div className="relative h-48 overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/15">
-                <img
-                  src={sector.image}
-                  alt={ar ? sector.nameAr : sector.nameEn}
+                <GlobalMarketSectorIllustration
+                  sectorId={sector.id}
+                  title={ar ? sector.nameAr : sector.nameEn}
                   className="size-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
                 {(ar ? sector.classificationHintAr : sector.classificationHintEn) ? (
                   <div className="absolute bottom-3 start-3 flex items-center gap-2 text-white text-xs font-bold">
                     <Icon className="size-4" />

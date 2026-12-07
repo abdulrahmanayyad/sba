@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, ExternalLink, Globe2, Handshake, Mail, MessageCircle, Newspaper, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 
-const heroBg = "/BG/Main Home Page.png";
 import { Button } from "@/components/ui/button";
 import { HomeMotion, HomeReveal as Reveal } from "@/components/home/home-motion";
 import { useLanguage } from "@/i18n/language-context";
@@ -11,6 +10,11 @@ import { WHATSAPP_URL } from "@/lib/process-steps";
 import { JourneySection } from "./journey-section";
 import { BusinessDashboard, WhatWeOfferSection } from "./business-dashboard";
 import { AnimatedStatistic } from "@/components/site/animated-statistic";
+import {
+  HomeHeroMapIllustration,
+  NewsIllustration,
+  SectorOverviewIllustration,
+} from "@/components/site/editorial-illustrations";
 import { aboutTabs, divisions, sectorOverviews, strategicPartners, whoWeServe } from "./group-data";
 import { SectorsShowcase } from "./sectors-showcase";
 import { JoinShowcase } from "./join-showcase";
@@ -28,20 +32,23 @@ export function GroupPage() {
 
   return (
     <HomeMotion key={language} variant="group">
+      <div className="bg-[#FAFDFB] bg-[radial-gradient(ellipse_at_top_right,rgba(22,135,108,0.09),transparent_52%),radial-gradient(ellipse_at_bottom_left,rgba(230,138,30,0.09),transparent_52%)]">
       {/* Hero */}
-      <section data-home-hero className="relative min-h-[min(640px,calc(100svh-76px))] overflow-hidden text-footer-foreground">
-        <img data-hero-image src={heroBg} alt={ar ? "بناء مستقبل مستدام معًا" : "Building a Sustainable Future Together"} width={1920} height={1088} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
-        <div className="group-hero-overlay absolute inset-0 bg-black/60 backdrop-blur-[1px]" />
+      <section data-home-hero className="relative min-h-[min(640px,calc(100svh-76px))] overflow-hidden text-foreground border-b border-brand-green/15">
+        <HomeHeroMapIllustration
+          title={ar ? "بناء مستقبل مستدام معًا" : "Building a Sustainable Future Together"}
+        />
+        <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/35 via-white/10 to-[#FAFDFB]/75 pointer-events-none" />
         <div className="site-container relative flex min-h-[inherit] flex-col justify-center py-14 sm:py-20 z-10">
           <div>
-            <div data-hero-reveal className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-4 py-1.5 text-xs font-bold tracking-wide text-white backdrop-blur-md shadow-md">
+            <div data-hero-reveal className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
               <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
               <span>{ar ? "مجموعة سامي بن عياد" : "SAMI BIN AYYAD GROUP"}</span>
             </div>
-            <h1 data-hero-reveal className="mt-4 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-white drop-shadow-md">
+            <h1 data-hero-reveal className="mt-4 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-slate-900">
               {ar ? messages.hero.titleAr : messages.hero.title}
             </h1>
-            <p data-hero-reveal className="mt-3 max-w-3xl text-base sm:text-lg font-bold leading-relaxed text-white drop-shadow-md">{messages.hero.lead}</p>
+            <p data-hero-reveal className="mt-3 max-w-3xl text-base sm:text-lg font-bold leading-relaxed text-slate-700">{messages.hero.lead}</p>
             <div data-hero-reveal className="mt-6 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="rounded-full !bg-brand-green !text-white px-7 py-3 font-head text-xs sm:text-sm font-bold shadow-lg transition-all duration-300 hover:!bg-brand-orange hover:scale-105 active:scale-95 cursor-pointer">
                 <a href="#divisions">
@@ -165,7 +172,11 @@ export function GroupPage() {
                 className="glass-box-interactive grid items-center gap-6 md:grid-cols-2 md:gap-10 lg:gap-14 rounded-3xl p-6 sm:p-10 cursor-pointer"
               >
                 <Reveal className={cn("overflow-hidden rounded-2xl shadow-sm", index % 2 === 1 && "md:order-2")}>
-                  <img src={sector.image} alt={ar ? sector.headlineAr : sector.headline} loading="lazy" width={944} height={704} className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105 motion-reduce:transition-none" />
+                  <SectorOverviewIllustration
+                    slug={sector.slug}
+                    title={ar ? sector.headlineAr : sector.headline}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105 motion-reduce:transition-none"
+                  />
                 </Reveal>
                 <Reveal delay={0.08} className={cn(index % 2 === 1 && "md:order-1")}>
                   <span className="font-mono text-xs font-bold text-brand-orange">{String(index + 1).padStart(2, "0")}</span>
@@ -368,10 +379,10 @@ export function GroupPage() {
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   <div>
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
-                      <img
-                        src={article.image}
-                        alt={ar ? article.titleAr : article.titleEn}
-                        loading="lazy"
+                      <NewsIllustration
+                        slug={article.slug}
+                        category={article.category}
+                        title={ar ? article.titleAr : article.titleEn}
                         className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute top-3 start-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
@@ -505,6 +516,7 @@ export function GroupPage() {
           </div>
         </div>
       </section>
+      </div>
     </HomeMotion>
   );
 }

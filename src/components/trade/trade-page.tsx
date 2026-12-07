@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Reveal } from "@/components/home/reveal";
+import { PageHeroIllustration } from "@/components/site/editorial-illustrations";
 import { cn } from "@/lib/utils";
 import { TradeWorldMap } from "./trade-world-map";
 import { MarketDirectory } from "./market-directory";
@@ -129,21 +130,27 @@ export function TradePage({ ar = true }: TradePageProps) {
   return (
     <div className="relative min-h-screen bg-background text-foreground pb-24">
       {/* 1. Hero Section (خلفية صفحة الفرص العالمية) */}
-      <section className="relative w-full min-h-[calc(70svh-76px)] sm:min-h-[calc(75svh-76px)] overflow-hidden text-white flex flex-col justify-center mb-6 sm:mb-10">
-        {/* Full-width & Full-height background image & overlay */}
-        <img
-          src={heroContent[activeSector].bg}
-          alt={ar ? heroContent[activeSector].titleAr : heroContent[activeSector].titleEn}
-          className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none transition-all duration-700"
-          fetchPriority="high"
+      <section className="relative w-full min-h-[calc(70svh-76px)] sm:min-h-[calc(75svh-76px)] overflow-hidden text-foreground border-b border-brand-green/15 flex flex-col justify-center mb-6 sm:mb-10">
+        {/* Full-width bespoke light editorial vector illustration */}
+        <PageHeroIllustration
+          variant={
+            activeSector === "real-estate"
+              ? "construction"
+              : activeSector === "sustainability"
+                ? "environmental"
+                : activeSector === "apparel"
+                  ? "garment"
+                  : "trade"
+          }
+          title={ar ? heroContent[activeSector].titleAr : heroContent[activeSector].titleEn}
         />
-        <div className="group-hero-overlay absolute inset-0 bg-slate-950/45 backdrop-blur-[0.5px] pointer-events-none" />
+        <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
 
         <div className="site-container relative z-10 flex min-h-[inherit] flex-col justify-center py-16 sm:py-20">
           <Reveal>
             {/* A. Small Top Headline */}
             <div className="flex items-center justify-start mb-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 py-1.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md shadow-md">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                 <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                 <span>
                   {ar ? heroContent[activeSector].badgeAr : heroContent[activeSector].badgeEn}
@@ -152,12 +159,12 @@ export function TradePage({ ar = true }: TradePageProps) {
             </div>
 
             {/* B. Main Headline */}
-            <h1 className="font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug tracking-tight text-start drop-shadow-md max-w-4xl">
+            <h1 className="font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-snug tracking-tight text-start max-w-4xl">
               {ar ? heroContent[activeSector].titleAr : heroContent[activeSector].titleEn}
             </h1>
 
             {/* C. Intro Paragraph */}
-            <p className="mt-3.5 max-w-4xl text-sm sm:text-base leading-relaxed text-white/90 text-start drop-shadow-sm">
+            <p className="mt-3.5 max-w-4xl text-sm sm:text-base font-medium leading-relaxed text-slate-700 text-start">
               {ar ? heroContent[activeSector].descAr : heroContent[activeSector].descEn}
             </p>
           </Reveal>

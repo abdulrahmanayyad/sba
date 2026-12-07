@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Reveal } from "@/components/home/reveal";
+import { PageHeroIllustration } from "@/components/site/editorial-illustrations";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -37,20 +38,18 @@ export function RealEstateTradeView({ ar = true, hideHero = false }: RealEstateT
     <div className={cn("relative min-h-screen bg-background text-foreground pb-24", hideHero && "min-h-0 pb-12")}>
       {/* 1. Hero Section */}
       {!hideHero && (
-        <section className="relative w-full min-h-[calc(100svh-76px)] overflow-hidden text-white flex flex-col justify-center mb-12">
-          <img
-            src={encodeURI("/Background/Main Background - SAMI BIN AYYAD GROUP · Global Opportunities.jpg")}
-            alt={ar ? "الفرص العقارية والاستثمارية الدولية - مجموعة سامي بن عياد" : "Global Real Estate & Investment Opportunities - Sami Bin Ayyad Group"}
-            className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none"
-            fetchPriority="high"
+        <section className="relative w-full min-h-[calc(100svh-76px)] overflow-hidden text-foreground border-b border-brand-green/15 flex flex-col justify-center mb-12">
+          <PageHeroIllustration
+            variant="construction"
+            title={ar ? "الفرص العقارية والاستثمارية الدولية - مجموعة سامي بن عياد" : "Global Real Estate & Investment Opportunities - Sami Bin Ayyad Group"}
           />
-          <div className="group-hero-overlay absolute inset-0 bg-black/75 backdrop-blur-[1px] pointer-events-none" />
+          <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
 
           <div className="site-container relative z-10 flex min-h-[inherit] flex-col justify-between pt-16 sm:pt-24 pb-8 sm:pb-12">
             <div className="my-auto">
               <Reveal>
                 <div className="flex items-center justify-start mb-6">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 py-1.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md shadow-md">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                     <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                     <span>
                       {ar
@@ -60,13 +59,13 @@ export function RealEstateTradeView({ ar = true, hideHero = false }: RealEstateT
                   </div>
                 </div>
 
-                <h1 className="font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug tracking-tight text-start drop-shadow-md max-w-4xl">
+                <h1 className="font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-snug tracking-tight text-start max-w-4xl">
                   {ar
                     ? "خبرات مهنية واستثمارية موثوقة"
                     : "Trusted Professional & Investment Advisory"}
                 </h1>
 
-                <p className="mt-3.5 max-w-4xl text-sm sm:text-base leading-relaxed text-white/90 text-start drop-shadow-sm">
+                <p className="mt-3.5 max-w-4xl text-sm sm:text-base font-medium leading-relaxed text-slate-700 text-start">
                   {ar
                     ? "مسيرة متواصلة منذ عام 2018 في السوق المصري، تغطي أكثر من 400 مشروع عقاري، وشبكة علاقات مع 200 مطور عقاري"
                     : "A continuous track record since 2018 in the Egyptian market, covering 400+ real estate projects, and a relationship network with 200 real estate developers."}

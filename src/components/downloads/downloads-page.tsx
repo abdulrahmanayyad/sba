@@ -2,6 +2,7 @@
 // SAMI BIN AYYAD GROUP — Structured Institutional Data Room & Governance Center
 
 import { useState, useMemo, useEffect } from "react";
+import { PageHeroIllustration } from "@/components/site/editorial-illustrations";
 import {
   Download,
   ExternalLink,
@@ -127,31 +128,29 @@ export function DownloadsPage() {
   return (
     <div className="w-full pb-24">
       {/* 1. Hero Section (Apple-inspired Glassmorphism) */}
-      <section className="relative w-full min-h-[calc(75svh-76px)] overflow-hidden text-white flex flex-col justify-center mb-12">
-        <img
-          src={encodeURI("/Background/Homepage Documentation Center Background.jpg")}
-          alt={ar ? "غرفة البيانات المؤسسية والاستثمارية — مجموعة سامي بن عياد" : "Investor & Corporate Data Room — Sami Bin Ayyad Group"}
-          className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none"
-          fetchPriority="high"
+      <section className="relative w-full min-h-[calc(75svh-76px)] overflow-hidden text-foreground border-b border-brand-green/15 flex flex-col justify-center mb-12">
+        <PageHeroIllustration
+          variant="downloads"
+          title={ar ? "غرفة البيانات المؤسسية والاستثمارية — مجموعة سامي بن عياد" : "Investor & Corporate Data Room — Sami Bin Ayyad Group"}
         />
-        <div className="group-hero-overlay absolute inset-0 bg-slate-950/70 backdrop-blur-[1px] pointer-events-none" />
+        <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
 
         <div className="site-container relative z-10 flex min-h-[inherit] flex-col justify-center py-16 sm:py-24">
           <Reveal>
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 py-1.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md shadow-md">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
               <span className="size-2 rounded-full bg-brand-orange animate-pulse" />
               <span>
                 {ar ? "مجموعة سامي بن عياد · مركز الوثائق" : "SAMI BIN AYYAD GROUP · Documentation Center"}
               </span>
             </div>
 
-            <h1 className="mt-2 max-w-4xl font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-white drop-shadow-md">
+            <h1 className="mt-2 max-w-4xl font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-slate-900">
               {ar
                 ? "غرفة البيانات المؤسسية والاستثمارية المعتمدة"
                 : "Investor & Corporate Data Room"}
             </h1>
 
-            <p className="mt-3.5 max-w-3xl text-sm sm:text-base leading-relaxed text-white/90 drop-shadow-sm">
+            <p className="mt-3.5 max-w-3xl text-sm sm:text-base font-medium leading-relaxed text-slate-700">
               {ar
                 ? "منظومة موثقة لإتاحة الوثائق المؤسسية، التقارير المالية، مواصفات القدرات التشغيلية للقطاعات، شهادات الامتثال، ومذكرات الاستثمار المشترك للمستثمرين والشركاء الدوليين وفق مستويات تصريح محكمة."
                 : "A certified governance repository providing corporate documents, financial indicators, sector capabilities, compliance records, and joint venture proposals under four secure, role-based access levels."}

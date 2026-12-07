@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Reveal } from "@/components/home/reveal";
+import { PageHeroIllustration } from "@/components/site/editorial-illustrations";
 import { cn } from "@/lib/utils";
 import { ApparelWorldMap } from "./apparel-world-map";
 import { ApparelMarketDirectory } from "./apparel-market-directory";
@@ -28,21 +29,19 @@ export function ApparelTradeView({ ar = true, hideHero = false }: ApparelTradeVi
     <div className={cn("relative min-h-screen bg-background text-foreground pb-24", hideHero && "min-h-0 pb-12")}>
       {/* 1. Hero Section (Section 1: Sector Intro & Hero) */}
       {!hideHero && (
-        <section className="relative w-full min-h-[calc(100svh-76px)] overflow-hidden text-white flex flex-col justify-center mb-12">
-          <img
-            src={encodeURI("/Background/Main Background - SAMI BIN AYYAD GROUP · Global Opportunities.jpg")}
-            alt={ar ? "الفرص العالمية — قطاع الملابس والمنسوجات — مجموعة سامي بن عياد" : "Global Apparel & Textile Opportunities - Sami Bin Ayyad Group"}
-            className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none"
-            fetchPriority="high"
+        <section className="relative w-full min-h-[calc(100svh-76px)] overflow-hidden text-foreground border-b border-brand-green/15 flex flex-col justify-center mb-12">
+          <PageHeroIllustration
+            variant="garment"
+            title={ar ? "الفرص العالمية — قطاع الملابس والمنسوجات — مجموعة سامي بن عياد" : "Global Apparel & Textile Opportunities - Sami Bin Ayyad Group"}
           />
-          <div className="group-hero-overlay absolute inset-0 bg-black/70 backdrop-blur-[1px] pointer-events-none" />
+          <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
 
           <div className="site-container relative z-10 flex min-h-[inherit] flex-col justify-between pt-16 sm:pt-24 pb-8 sm:pb-12">
             <div className="my-auto">
               <Reveal>
                 {/* Small Top Headline */}
                 <div className="flex items-center justify-start mb-6">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 py-1.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md shadow-md">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                     <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                     <span>
                       {ar
@@ -53,14 +52,14 @@ export function ApparelTradeView({ ar = true, hideHero = false }: ApparelTradeVi
                 </div>
 
                 {/* Main Headline */}
-                <h1 className="font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug tracking-tight text-start drop-shadow-md max-w-4xl">
+                <h1 className="font-head text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-snug tracking-tight text-start max-w-4xl">
                   {ar
                     ? "تصنيع تعاقدي وتوريد مرن وشراكات موثوقة"
                     : "Contract Manufacturing, Agile Sourcing & Trusted Partnerships"}
                 </h1>
 
                 {/* Intro Paragraph */}
-                <p className="mt-3.5 max-w-4xl text-sm sm:text-base leading-relaxed text-white/90 text-start drop-shadow-sm">
+                <p className="mt-3.5 max-w-4xl text-sm sm:text-base font-medium leading-relaxed text-slate-700 text-start">
                   {ar
                     ? "استعراض مهني موثق لشبكة التصنيع المصري، والفرص التصديرية، وسجل طلبات الشراء للملابس والمنسوجات"
                     : "A documented corporate showcase of our Egyptian manufacturing network, export opportunities, and verified buyer inquiry registry for apparel and textiles."}

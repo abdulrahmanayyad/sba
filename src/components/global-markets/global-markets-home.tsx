@@ -12,6 +12,10 @@ import {
   Wheat,
 } from "lucide-react";
 import { Reveal } from "@/components/home/reveal";
+import {
+  GlobalMarketSectorIllustration,
+  GlobalMarketsHeroIllustration,
+} from "@/components/site/editorial-illustrations";
 import { cn } from "@/lib/utils";
 import {
   GEO_REGIONS_ORDER,
@@ -116,21 +120,18 @@ export function GlobalMarketsHome({ ar }: GlobalMarketsHomeProps) {
   return (
     <div className="w-full pb-24">
       {/* 1. Institutional Hero Section (خلفية صفحة الأسواق العالمية) */}
-      <section className="relative w-full min-h-[calc(60svh-76px)] sm:min-h-[calc(65svh-76px)] overflow-hidden text-white flex flex-col justify-center mb-8 sm:mb-12">
-        {/* Full-width background image & overlay */}
-        <img
-          src={encodeURI("/Background/Homepage Global Markets Background.jpg")}
-          alt={ar ? "الأسواق العالمية — مجموعة سامي بن عياد" : "Global Markets — Sami Bin Ayyad Group"}
-          className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none"
-          fetchPriority="high"
+      <section className="relative w-full min-h-[calc(60svh-76px)] sm:min-h-[calc(65svh-76px)] overflow-hidden text-foreground border-b border-brand-green/15 flex flex-col justify-center mb-8 sm:mb-12">
+        {/* Full-width bespoke light editorial vector illustration */}
+        <GlobalMarketsHeroIllustration
+          title={ar ? "الأسواق العالمية — مجموعة سامي بن عياد" : "Global Markets — Sami Bin Ayyad Group"}
         />
-        <div className="group-hero-overlay absolute inset-0 bg-slate-950/70 backdrop-blur-[1px] pointer-events-none" />
+        <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
 
         <div className="site-container relative z-10 flex min-h-[inherit] flex-col justify-center py-16 sm:py-20">
           <Reveal>
             {/* Header Badge */}
             <div className="flex items-center justify-start mb-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 py-1.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md shadow-md">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                 <span className="size-2 rounded-full bg-brand-orange animate-pulse" />
                 <span>
                   {ar
@@ -142,11 +143,11 @@ export function GlobalMarketsHome({ ar }: GlobalMarketsHomeProps) {
 
             {/* Title & Introductory Text */}
             <div className="space-y-3.5 max-w-4xl">
-              <h1 className="font-head text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight text-start drop-shadow-md">
+              <h1 className="font-head text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight text-start">
                 {ar ? "الأسواق العالمية" : "Global Markets"}
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-white/90 text-start drop-shadow-sm">
+              <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-700 font-medium text-start">
                 {ar
                   ? "دراسات تحليلية متخصصة للأسواق المحلية والدولية، تكشف حجم الطلب والفرص التجارية والاستثمارية، وتدعم قرارات التوسع والتصنيع والتوريد وفق بيانات موثقة وتحليلات استراتيجية."
                   : "Comprehensive market research and strategic intelligence covering local and international markets, identifying demand, trade opportunities, and investment potential through verified data and in-depth analysis."}
@@ -288,13 +289,12 @@ export function GlobalMarketsHome({ ar }: GlobalMarketsHomeProps) {
             >
               {/* Sector Header Banner */}
               <div className="relative h-60 sm:h-72 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
-                <img
-                  src={sector.image}
-                  alt={ar ? sector.nameAr : sector.nameEn}
-                  loading="lazy"
+                <GlobalMarketSectorIllustration
+                  sectorId={sector.id}
+                  title={ar ? sector.nameAr : sector.nameEn}
                   className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent" />
 
                 {/* Bottom Title Area */}
                 <div className="absolute bottom-5 start-5 end-5 flex items-center justify-between text-white">

@@ -573,11 +573,11 @@ html[dir="rtl"] .home-scroll-progress { transform-origin: right; }
   background: color-mix(in oklch, var(--background) 60%, transparent);
   backdrop-filter: blur(10px);
 }
-.group-hero-overlay { background: linear-gradient(90deg, color-mix(in oklch, var(--footer) 92%, transparent), color-mix(in oklch, var(--footer) 55%, transparent) 55%, color-mix(in oklch, var(--footer) 15%, transparent)); }
+.group-hero-overlay { background: linear-gradient(90deg, rgba(250, 253, 251, 0.72), rgba(250, 253, 251, 0.28) 55%, rgba(250, 253, 251, 0.06)); }
 [dir="rtl"] .group-hero-overlay { transform: scaleX(-1); }
 /* On narrow screens the copy spans the full width, so the scrim has to cover it evenly. */
 @media (max-width: 767px) {
-  .group-hero-overlay { background: linear-gradient(180deg, color-mix(in oklch, var(--footer) 88%, transparent), color-mix(in oklch, var(--footer) 74%, transparent) 55%, color-mix(in oklch, var(--footer) 84%, transparent)); }
+  .group-hero-overlay { background: linear-gradient(180deg, rgba(250, 253, 251, 0.72), rgba(250, 253, 251, 0.52) 55%, rgba(250, 253, 251, 0.74)); }
   [dir="rtl"] .group-hero-overlay { transform: none; }
 }
 .group-card-overlay { background: linear-gradient(0deg, color-mix(in oklch, var(--footer) 92%, transparent), transparent 65%); }

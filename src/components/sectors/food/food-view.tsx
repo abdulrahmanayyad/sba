@@ -1,5 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import {
+  FoodProductIllustration,
+  PageHeroIllustration,
+} from "@/components/site/editorial-illustrations";
+import {
   Apple,
   ArrowRight,
   ArrowUpRight,
@@ -156,18 +160,16 @@ export function FoodSectorView({ tab = "about" }: FoodViewProps) {
     <div className="w-full">
       {/* Sector Hero — Displayed on About and Sectors */}
       {(activeTab === "about" || activeTab === "sectors") && (
-        <section className="relative w-full overflow-hidden text-footer-foreground min-h-screen flex items-center">
-          <img
-            data-clip-reveal
-            src={foodHeroData.heroImage}
-            alt={ar ? foodHeroData.titleAr : foodHeroData.titleEn}
-            className="absolute inset-0 size-full object-cover object-center"
+        <section className="relative w-full overflow-hidden text-foreground border-b border-brand-green/15 min-h-screen flex items-center">
+          <PageHeroIllustration
+            variant="food"
+            title={ar ? foodHeroData.titleAr : foodHeroData.titleEn}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-footer via-footer/85 to-footer/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
           <div className="site-container relative w-full py-20 sm:py-28 z-10">
             <Reveal>
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium mb-4">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-4 py-1.5 text-xs font-bold tracking-wide text-white backdrop-blur-md shadow-md">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                   <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                   <span>
                     {ar
@@ -179,13 +181,13 @@ export function FoodSectorView({ tab = "about" }: FoodViewProps) {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <h1 className="mt-2 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-white drop-shadow-md">
+              <h1 className="mt-2 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-slate-900">
                 {ar ? foodHeroData.titleAr : foodHeroData.titleEn}
               </h1>
             </Reveal>
 
             <Reveal delay={0.15}>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-slate-700 sm:text-base">
                 {ar ? foodHeroData.subtitleAr : foodHeroData.subtitleEn}
               </p>
             </Reveal>
@@ -387,11 +389,10 @@ function FoodAboutTab({
                   <div className="group rounded-3xl border border-white/30 bg-background/90 p-6 shadow-md backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:border-brand-green flex flex-col justify-between">
                     <div>
                       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl mb-5 bg-secondary">
-                        <img
-                          src={sec.image}
-                          alt={ar ? sec.nameAr : sec.nameEn}
+                        <FoodProductIllustration
+                          categoryKey={sec.id}
+                          title={ar ? sec.nameAr : sec.nameEn}
                           className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          loading="lazy"
                         />
                       </div>
 
@@ -904,11 +905,10 @@ function FoodAboutTab({
                 >
                   <div>
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl mb-4 bg-secondary">
-                      <img
-                        src={prod.image}
-                        alt={ar ? prod.nameAr : prod.nameEn}
+                      <FoodProductIllustration
+                        categoryKey={prod.sectorId || prod.id}
+                        title={ar ? prod.nameAr : prod.nameEn}
                         className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        loading="lazy"
                       />
                     </div>
 
@@ -1040,11 +1040,10 @@ function FoodSectorsTab({ ar }: { ar: boolean }) {
 
                   <div className="lg:col-span-5">
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-lg border border-white/30 bg-secondary">
-                      <img
-                        src={sec.image}
-                        alt={ar ? sec.nameAr : sec.nameEn}
+                      <FoodProductIllustration
+                        categoryKey={sec.id}
+                        title={ar ? sec.nameAr : sec.nameEn}
                         className="size-full object-cover transition-transform duration-700 hover:scale-105"
-                        loading="lazy"
                       />
                     </div>
                   </div>
@@ -1170,11 +1169,10 @@ function FoodProductsTab({
             >
               <div>
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl mb-4 bg-secondary">
-                  <img
-                    src={prod.image}
-                    alt={ar ? prod.nameAr : prod.nameEn}
+                  <FoodProductIllustration
+                    categoryKey={prod.sectorId || prod.id}
+                    title={ar ? prod.nameAr : prod.nameEn}
                     className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute top-2.5 end-2.5">
@@ -2550,9 +2548,9 @@ function ProductDossierDialog({
         <div className="space-y-6">
           {/* Image and Highlights Banner */}
           <div className="relative aspect-[16/8] w-full overflow-hidden rounded-2xl bg-secondary">
-            <img
-              src={product.image}
-              alt={ar ? product.nameAr : product.nameEn}
+            <FoodProductIllustration
+              categoryKey={product.sectorId || product.id}
+              title={ar ? product.nameAr : product.nameEn}
               className="size-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

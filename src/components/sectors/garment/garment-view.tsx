@@ -1,4 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { PageHeroIllustration } from "@/components/site/editorial-illustrations";
 import { useEffect, useState, useMemo } from "react";
 import { 
   Building2, 
@@ -100,26 +101,24 @@ export function GarmentSectorView({ tab = "about" }: GarmentViewProps) {
     <div className="w-full">
       {/* Sector Hero — Only displayed on About Us tab, full screen matching Construction & Environmental */}
       {(activeTab === "about" || activeTab === "clients" || activeTab === "partners") && (
-        <section className="relative w-full overflow-hidden text-footer-foreground min-h-screen flex items-center">
-          <img
-            data-clip-reveal
-            src={garmentHeroData.image}
-            alt={ar ? garmentHeroData.titleAr : garmentHeroData.title}
-            className="absolute inset-0 size-full object-cover object-center"
+        <section className="relative w-full overflow-hidden text-foreground border-b border-brand-green/15 min-h-screen flex items-center">
+          <PageHeroIllustration
+            variant="garment"
+            title={ar ? garmentHeroData.titleAr : garmentHeroData.title}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-footer via-footer/80 to-footer/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
           <div className="site-container relative w-full py-20 sm:py-28 z-10">
             <Reveal>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-4 py-1.5 text-xs font-bold tracking-wide text-white backdrop-blur-md shadow-md">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                 <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                 <span>{ar ? garmentHeroData.companyAr : garmentHeroData.company}</span>
               </div>
 
-              <h1 className="mt-2 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-white drop-shadow-md">
+              <h1 className="mt-2 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-slate-900">
                 {ar ? garmentHeroData.titleAr : garmentHeroData.title}
               </h1>
 
-              <p className={cn("mt-4 max-w-3xl font-head text-base sm:text-lg font-bold leading-relaxed text-footer-foreground/90", ar && "font-body")}>
+              <p className={cn("mt-4 max-w-3xl font-head text-base sm:text-lg font-bold leading-relaxed text-slate-700", ar && "font-body")}>
                 {ar ? garmentHeroData.subtitleAr : garmentHeroData.subtitle}
               </p>
 

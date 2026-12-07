@@ -1,6 +1,10 @@
 import { useState, useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import {
+  ApparelProductIllustration,
+  ServiceIllustration,
+} from "@/components/site/editorial-illustrations";
+import {
   Building2,
   CheckCircle2,
   Factory,
@@ -356,11 +360,11 @@ export function GarmentAboutTab() {
                 >
                   <div>
                     <div className="relative aspect-[16/9] overflow-hidden bg-muted">
-                      <img
-                        src={cap.image}
-                        alt={ar ? cap.titleAr : cap.titleEn}
+                      <ServiceIllustration
+                        serviceId={cap.id}
+                        sector="apparel"
+                        title={ar ? cap.titleAr : cap.titleEn}
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
                       />
                       <span className="absolute top-3 start-3 bg-black/70 text-white font-mono text-xs font-bold px-2.5 py-1 rounded-lg backdrop-blur-md">
                         {cap.number}
@@ -481,13 +485,9 @@ export function GarmentAboutTab() {
                       >
                         <div>
                           <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
-                            <img
-                              src={encodeURI(prod.image)}
-                              alt={ar ? prod.nameAr : prod.nameEn}
-                              loading="lazy"
-                              onError={(e) => {
-                                (e.currentTarget as HTMLImageElement).src = "/placeholder.svg";
-                              }}
+                            <ApparelProductIllustration
+                              productId={prod.id}
+                              title={ar ? prod.nameAr : prod.nameEn}
                               className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                             <span className="absolute top-2.5 start-2.5 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">

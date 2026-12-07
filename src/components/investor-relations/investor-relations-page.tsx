@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { PageHeroIllustration } from "@/components/site/editorial-illustrations";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -124,27 +125,25 @@ export function InvestorRelationsPage() {
   return (
     <div className="w-full">
       {/* 1. HERO SECTION */}
-      <section className="relative w-full min-h-[calc(70svh-76px)] sm:min-h-[calc(75svh-76px)] overflow-hidden text-white flex flex-col justify-center mb-10">
-        <img
-          src={encodeURI("/Background/Homepage Investment & Partnerships Background.jpg")}
-          alt={ar ? "الشراكات والاستثمار — مجموعة سامي بن عياد" : "Investment & Partnerships — Sami Bin Ayyad Group"}
-          className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none"
-          fetchPriority="high"
+      <section className="relative w-full min-h-[calc(70svh-76px)] sm:min-h-[calc(75svh-76px)] overflow-hidden text-foreground border-b border-brand-green/15 flex flex-col justify-center mb-10">
+        <PageHeroIllustration
+          variant="investor"
+          title={ar ? "الشراكات والاستثمار — مجموعة سامي بن عياد" : "Investment & Partnerships — Sami Bin Ayyad Group"}
         />
-        <div className="group-hero-overlay absolute inset-0 bg-slate-950/70 backdrop-blur-[1px] pointer-events-none" />
+        <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
 
         <div className="site-container relative z-10 flex min-h-[inherit] flex-col justify-center py-16 sm:py-20">
           <Reveal>
             <div className="flex items-center justify-start mb-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 py-1.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md shadow-md">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                 <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                 <span>{ar ? investmentOverviewData.hero.badgeAr : investmentOverviewData.hero.badgeEn}</span>
               </div>
             </div>
-            <h1 className="font-head text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug tracking-normal text-start drop-shadow-sm max-w-3xl">
+            <h1 className="font-head text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 leading-snug tracking-normal text-start max-w-3xl">
               {ar ? investmentOverviewData.hero.titleAr : investmentOverviewData.hero.titleEn}
             </h1>
-            <p className="mt-3.5 max-w-3xl text-sm sm:text-base lg:text-lg leading-relaxed text-white/90 text-start drop-shadow-sm">
+            <p className="mt-3.5 max-w-3xl text-sm sm:text-base lg:text-lg leading-relaxed text-slate-700 font-medium text-start">
               {ar ? investmentOverviewData.hero.subtitleAr : investmentOverviewData.hero.subtitleEn}
             </p>
           </Reveal>

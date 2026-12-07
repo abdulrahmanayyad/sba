@@ -3,6 +3,10 @@ import { ArrowRight, Award, Briefcase, Building, Calendar, CheckCircle2, Chevron
 import { useEffect, useMemo, useState } from "react";
 
 import { Reveal } from "@/components/home/reveal";
+import {
+  PageHeroIllustration,
+  ServiceIllustration,
+} from "@/components/site/editorial-illustrations";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useLanguage } from "@/i18n/language-context";
@@ -141,28 +145,26 @@ export function ConstructionSectorView({ tab = "about", token }: ConstructionVie
     <div className="w-full">
       {/* Sector Hero — Displayed on About and Sectors tabs, full first screen */}
       {(activeTab === "about" || activeTab === "sectors") && (
-        <section className="relative w-full overflow-hidden text-footer-foreground min-h-screen flex items-center">
-          <img
-            data-clip-reveal
-            src={constructionHeroData.image}
-            alt={ar ? constructionHeroData.titleAr : constructionHeroData.title}
-            className="absolute inset-0 size-full object-cover object-center"
+        <section className="relative w-full overflow-hidden text-foreground border-b border-brand-green/15 min-h-screen flex items-center">
+          <PageHeroIllustration
+            variant="construction"
+            title={ar ? constructionHeroData.titleAr : constructionHeroData.title}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-footer via-footer/80 to-footer/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
           <div className="site-container relative w-full py-20 sm:py-28 z-10">
             <Reveal>
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium mb-4">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-4 py-1.5 text-xs font-bold tracking-wide text-white backdrop-blur-md shadow-md">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                   <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                   <span>{ar ? "مجموعة سامي بن عياد · قطاع المقاولات والتطوير العقاري" : "SAMI BIN AYYAD · Contracting & Real Estate Development"}</span>
                 </span>
               </div>
 
-              <h1 className="mt-2 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-white drop-shadow-md">
+              <h1 className="mt-2 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-slate-900">
                 {ar ? constructionHeroData.titleAr : constructionHeroData.title}
               </h1>
 
-              <p className={cn("mt-4 max-w-3xl font-head text-base sm:text-lg font-bold leading-relaxed text-footer-foreground/90", ar && "font-body")}>
+              <p className={cn("mt-4 max-w-3xl font-head text-base sm:text-lg font-bold leading-relaxed text-slate-700", ar && "font-body")}>
                 {ar ? constructionHeroData.subtitleAr : constructionHeroData.subtitle}
               </p>
 
@@ -509,10 +511,10 @@ function ConstructionAboutView({ ar }: { ar: boolean }) {
                         <p className="mt-4 text-sm sm:text-base leading-7 text-foreground/90">{ar ? sector.bodyAr : sector.body}</p>
                       </div>
                       <div className="md:col-span-4 overflow-hidden rounded-2xl border border-border shadow-md">
-                        <img
-                          src={cardImg}
-                          alt={ar ? sector.titleAr : sector.title}
-                          loading="lazy"
+                        <ServiceIllustration
+                          serviceId={sector.id}
+                          sector="construction"
+                          title={ar ? sector.titleAr : sector.title}
                           className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105"
                         />
                       </div>
@@ -801,10 +803,10 @@ function ConstructionSectorsView({ ar }: { ar: boolean }) {
                         <p className="mt-4 text-sm sm:text-base leading-7 text-foreground/90">{ar ? sector.bodyAr : sector.body}</p>
                       </div>
                       <div className="md:col-span-4 overflow-hidden rounded-2xl border border-border shadow-md">
-                        <img
-                          src={cardImg}
-                          alt={ar ? sector.titleAr : sector.title}
-                          loading="lazy"
+                        <ServiceIllustration
+                          serviceId={sector.id}
+                          sector="construction"
+                          title={ar ? sector.titleAr : sector.title}
                           className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105"
                         />
                       </div>
@@ -875,10 +877,10 @@ function ConstructionServicesView({ ar }: { ar: boolean }) {
                     className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/20 bg-background/60 backdrop-blur-xl shadow-sm transition hover:border-brand-green/60 hover:shadow-xl"
                   >
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-secondary">
-                      <img
-                        src={cardImg}
-                        alt={ar ? service.titleAr : service.title}
-                        loading="lazy"
+                      <ServiceIllustration
+                        serviceId={service.id}
+                        sector="construction"
+                        title={ar ? service.titleAr : service.title}
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute top-3 start-3 rounded-full bg-black/60 px-3 py-1 font-mono text-xs font-bold text-white backdrop-blur-md">

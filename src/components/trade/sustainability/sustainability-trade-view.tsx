@@ -3,6 +3,7 @@
 
 import React, { useState } from "react";
 import { Reveal } from "@/components/home/reveal";
+import { PageHeroIllustration } from "@/components/site/editorial-illustrations";
 import { cn } from "@/lib/utils";
 import { SUSTAINABILITY_STATS } from "@/lib/sustainability-trade-data";
 
@@ -27,25 +28,23 @@ export function SustainabilityTradeView({ ar = true, hideHero = false }: Sustain
       {/* 1. HERO SECTION (Only shown if hideHero is false) */}
       {/* ======================================================== */}
       {!hideHero && (
-        <section className="relative w-full min-h-[calc(100svh-76px)] overflow-hidden text-white flex flex-col justify-center mb-12">
-          <img
-            src={encodeURI("/Background/Main Background - SAMI BIN AYYAD GROUP · Global Opportunities.jpg")}
-            alt={
+        <section className="relative w-full min-h-[calc(100svh-76px)] overflow-hidden text-foreground border-b border-brand-green/15 flex flex-col justify-center mb-12">
+          <PageHeroIllustration
+            variant="environmental"
+            title={
               ar
                 ? "الفرص العالمية | قطاع البيئة المستدامة - مجموعة سامي بن عياد"
                 : "Global Sustainability & Environmental Opportunities - Sami Bin Ayyad Group"
             }
-            className="absolute inset-0 size-full object-cover object-center pointer-events-none select-none"
-            fetchPriority="high"
           />
-          <div className="group-hero-overlay absolute inset-0 bg-black/75 backdrop-blur-[2px] pointer-events-none" />
+          <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
 
           <div className="site-container relative z-10 flex min-h-[inherit] flex-col justify-between pt-16 sm:pt-24 pb-8 sm:pb-12">
             <div className="my-auto">
               <Reveal>
                 <div className="flex items-center justify-start mb-6">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/30 bg-black/60 px-4 py-1.5 text-xs font-bold tracking-wide text-white/95 backdrop-blur-md shadow-lg">
-                    <span className="size-2 rounded-full bg-brand-green animate-pulse" />
+                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
+                    <span className="size-2 rounded-full bg-brand-orange animate-pulse" />
                     <span>
                       {ar
                         ? "مجموعة سامي بن عياد · الفرص العالمية"
@@ -54,13 +53,13 @@ export function SustainabilityTradeView({ ar = true, hideHero = false }: Sustain
                   </div>
                 </div>
 
-                <h1 className="font-head text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight text-start drop-shadow-md max-w-4xl">
+                <h1 className="font-head text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight text-start max-w-4xl">
                   {ar
                     ? "حلول واستشارات بيئية متكاملة"
                     : "Integrated Environmental Solutions & Advisory"}
                 </h1>
 
-                <p className="mt-4 max-w-3xl text-sm sm:text-base text-slate-200 leading-relaxed font-sans text-start">
+                <p className="mt-4 max-w-3xl text-sm sm:text-base font-medium text-slate-700 leading-relaxed font-sans text-start">
                   {ar
                     ? "بوابة استثمارية وشراكات تشغيلية تربط الشركات الكبرى بأحدث التقنيات والحلول المستدامة"
                     : "A business gateway connecting leading enterprises with advanced sustainability technologies and solutions."}

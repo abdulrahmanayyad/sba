@@ -15,7 +15,10 @@ import {
 
 import { Reveal } from "@/components/home/reveal";
 import { ModelsPage } from "@/components/models/models-page";
-import { ApparelProductIllustration } from "@/components/site/editorial-illustrations";
+import {
+  ApparelProductIllustration,
+  FoodProductIllustration,
+} from "@/components/site/editorial-illustrations";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -305,24 +308,9 @@ export function ProductsCataloguePage() {
                 title={ar ? product.nameAr : product.nameEn}
               />
             ) : (
-              <img
-                src={encodeURI(product.image)}
-                alt={ar ? product.nameAr : product.nameEn}
-                loading="lazy"
-                onError={(e) => {
-                  const img = e.currentTarget as HTMLImageElement;
-                  if (!img.dataset.retried) {
-                    img.dataset.retried = "1";
-                    const filename = product.image.split("/").pop();
-                    if (filename) {
-                      const cleanName = filename.toLowerCase().replace(/\s+-\s+/g, "-").replace(/\s+/g, "-");
-                      img.src = `/products/apparel/${cleanName}`;
-                      return;
-                    }
-                  }
-                  img.src = "/placeholder.svg";
-                }}
-                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              <FoodProductIllustration
+                categoryKey={product.categoryKey || product.id}
+                title={ar ? product.nameAr : product.nameEn}
               />
             )}
           </div>
@@ -614,31 +602,24 @@ export function ProductsCataloguePage() {
         {selectedProductDivision === "apparel" ? (
           <div className="space-y-8">
             {/* Featured Seasonal Collection Banner */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-stone-950 via-stone-900 to-stone-950 text-white border border-amber-500/40 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden group">
-              <div className="absolute inset-0 bg-[radial-gradient(#d6b185_1px,transparent_1px)] [background-size:20px_20px] opacity-15 pointer-events-none" />
-              <div className="relative z-10 max-w-xl">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-3 border border-amber-500/40">
-                  <span className="size-2 rounded-full bg-amber-400 animate-pulse" />
-                  <span>{ar ? "تشكيلة موسمية جديدة · صيف 2027" : "New Seasonal Collection · Summer 2027"}</span>
-                  <span className="font-mono text-amber-200">100 Designs / 20,000 Pcs</span>
+            <Link
+              to="/products/summer-2027"
+              className="group relative flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden rounded-3xl border border-white/25 bg-background/85 p-6 sm:p-8 shadow-md backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-brand-green/60 hover:shadow-[0_14px_32px_-8px_rgba(22,135,108,0.22)] cursor-pointer"
+            >
+              <div className="relative z-10 max-w-xl text-start">
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-brand-green/10 px-3.5 py-1 text-xs font-bold text-brand-green mb-3">
+                  <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
+                  <span>{ar ? "صيف 2027" : "Summer 2027"}</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mb-2 tracking-tight">
-                  {ar ? "تشكيلة صيف 2027 — ملابس نسائية منزلية وأطفال" : "Summer 2027 Collection — Women's Homewear & Kidswear"}
+                <h3 className="font-head text-xl sm:text-2xl md:text-3xl font-extrabold text-foreground tracking-tight group-hover:text-brand-green transition-colors">
+                  {ar ? "تشكيلة موديلات جديدة" : "New Models Collection"}
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-                  {ar
-                    ? "استعرض 100 تصميم حصري مطور وفق دراسات السوق التخطيطية وقدرات التصنيع المعتمدة، مع مواصفات الخامات ونموذج طلب التسعير B2B."
-                    : "Explore 100 curated seasonal designs engineered through market analytics, verified fabric sourcing, and export-grade production lines."}
-                </p>
               </div>
-              <Link
-                to="/products/summer-2027"
-                className="relative z-10 shrink-0 py-3.5 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm sm:text-base transition-all shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 flex items-center gap-2 cursor-pointer"
-              >
-                <span>{ar ? "استكشف تشكيلة صيف 2027" : "Explore Summer 2027"}</span>
-                <ArrowRight className="size-4 rtl:rotate-180" />
-              </Link>
-            </div>
+              <span className="relative z-10 shrink-0 inline-flex items-center gap-2 rounded-full bg-brand-green group-hover:bg-brand-orange px-6 py-3 text-sm sm:text-base font-bold text-white shadow-md transition-all duration-300">
+                <span>{ar ? "استكشف التشكيلات الجديدة" : "Explore New Collections"}</span>
+                <ArrowRight className="size-4 rtl:rotate-180 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+              </span>
+            </Link>
 
             {selectedProductCategory === "all" && !productSearchQuery.trim() ? (
             <div className="space-y-12">
@@ -726,13 +707,12 @@ export function ProductsCataloguePage() {
                       }}
                       className="relative aspect-[16/7] sm:aspect-[21/8] w-full overflow-hidden bg-secondary cursor-pointer group select-none"
                     >
-                      <img
-                        src={cat.image}
-                        alt={ar ? cat.titleAr : cat.titleEn}
-                        loading="lazy"
+                      <FoodProductIllustration
+                        categoryKey={cat.key}
+                        title={ar ? cat.titleAr : cat.titleEn}
                         className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15 group-hover:from-black/95 transition-colors" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent group-hover:from-slate-950/85 transition-colors" />
 
                       {/* Overlay Content */}
                       <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
@@ -917,22 +897,9 @@ export function ProductsCataloguePage() {
                     className="size-full object-cover"
                   />
                 ) : (
-                  <img
-                    src={encodeURI(activeProductDetail.image)}
-                    alt={ar ? activeProductDetail.nameAr : activeProductDetail.nameEn}
-                    onError={(e) => {
-                      const img = e.currentTarget as HTMLImageElement;
-                      if (!img.dataset.retried) {
-                        img.dataset.retried = "1";
-                        const filename = activeProductDetail.image.split("/").pop();
-                        if (filename) {
-                          const cleanName = filename.toLowerCase().replace(/\s+-\s+/g, "-").replace(/\s+/g, "-");
-                          img.src = `/products/apparel/${cleanName}`;
-                          return;
-                        }
-                      }
-                      img.src = "/placeholder.svg";
-                    }}
+                  <FoodProductIllustration
+                    categoryKey={activeProductDetail.categoryKey || activeProductDetail.id}
+                    title={ar ? activeProductDetail.nameAr : activeProductDetail.nameEn}
                     className="size-full object-cover"
                   />
                 )}

@@ -1,5 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
+  PageHeroIllustration,
+  ServiceIllustration,
+} from "@/components/site/editorial-illustrations";
+import {
   ArrowRight,
   CheckCircle2,
   Search,
@@ -99,26 +103,24 @@ export function EnvironmentalSectorView({ tab = "about" }: EnvironmentalViewProp
     <div className="w-full">
       {/* Sector Hero — Displayed on About and Sectors */}
       {(activeTab === "about" || activeTab === "sectors") && (
-        <section className="relative w-full overflow-hidden text-footer-foreground min-h-screen flex items-center">
-          <img
-            data-clip-reveal
-            src={environmentalHeroData.image}
-            alt={ar ? environmentalHeroData.titleAr : environmentalHeroData.title}
-            className="absolute inset-0 size-full object-cover object-center"
+        <section className="relative w-full overflow-hidden text-foreground border-b border-brand-green/15 min-h-screen flex items-center">
+          <PageHeroIllustration
+            variant="environmental"
+            title={ar ? environmentalHeroData.titleAr : environmentalHeroData.title}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-footer via-footer/80 to-footer/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/15 to-white/75 pointer-events-none" />
           <div className="site-container relative w-full py-20 sm:py-28 z-10">
             <Reveal>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-4 py-1.5 text-xs font-bold tracking-wide text-white backdrop-blur-md shadow-md">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
                 <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
                 <span>{ar ? environmentalHeroData.companyAr : environmentalHeroData.company}</span>
               </div>
 
-              <h1 className="mt-4 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-white drop-shadow-md">
+              <h1 className="mt-4 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-slate-900">
                 {ar ? environmentalHeroData.titleAr : environmentalHeroData.title}
               </h1>
 
-              <p className={cn("mt-4 max-w-3xl font-head text-base sm:text-lg font-bold leading-relaxed text-footer-foreground/90", ar && "font-body")}>
+              <p className={cn("mt-4 max-w-3xl font-head text-base sm:text-lg font-bold leading-relaxed text-slate-700", ar && "font-body")}>
                 {ar ? environmentalHeroData.subtitleAr : environmentalHeroData.subtitle}
               </p>
 
@@ -256,20 +258,10 @@ function EnvironmentalAboutView({ ar }: { ar: boolean }) {
               >
                 <div>
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
-                    <img
-                      src={srv.image ? srv.image.split("/").map(p => encodeURIComponent(decodeURIComponent(p))).join("/") : "/placeholder.svg"}
-                      alt={ar ? srv.titleAr : srv.titleEn}
-                      loading="lazy"
-                      onError={(e) => {
-                        const target = e.currentTarget as HTMLImageElement;
-                        const filename = srv.image?.split("/").pop();
-                        if (filename && !target.dataset.retried) {
-                          target.dataset.retried = "1";
-                          target.src = `/services/environmental/${encodeURIComponent(filename)}`;
-                          return;
-                        }
-                        target.src = "/placeholder.svg";
-                      }}
+                    <ServiceIllustration
+                      serviceId={srv.id}
+                      sector="environmental"
+                      title={ar ? srv.titleAr : srv.titleEn}
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -402,9 +394,10 @@ function EnvironmentalAboutView({ ar }: { ar: boolean }) {
               >
                 <div>
                   <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-                    <img
-                      src={prod.image}
-                      alt={ar ? prod.titleAr : prod.titleEn}
+                    <ServiceIllustration
+                      serviceId={prod.id}
+                      sector="environmental"
+                      title={ar ? prod.titleAr : prod.titleEn}
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute top-2.5 start-2.5 bg-black/70 text-white font-mono text-[11px] font-bold px-2 py-0.5 rounded-md backdrop-blur-sm">
@@ -510,7 +503,12 @@ function EnvironmentalAboutView({ ar }: { ar: boolean }) {
               >
                 <div>
                   <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-                    <img src={cs.image} alt={ar ? cs.nameAr : cs.nameEn} className="size-full object-cover" />
+                    <ServiceIllustration
+                      serviceId={cs.id}
+                      sector="environmental"
+                      title={ar ? cs.nameAr : cs.nameEn}
+                      className="size-full object-cover"
+                    />
                     <span className="absolute top-3 end-3 bg-brand-orange text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">
                       {cs.year}
                     </span>
@@ -846,13 +844,10 @@ function EnvironmentalServicesView({ ar }: { ar: boolean }) {
                   <div>
                     {/* Service Image Banner */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
-                      <img
-                        src={encodeURI(service.image)}
-                        alt={ar ? service.titleAr : service.titleEn}
-                        loading="lazy"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = "/placeholder.svg";
-                        }}
+                      <ServiceIllustration
+                        serviceId={service.id}
+                        sector="environmental"
+                        title={ar ? service.titleAr : service.titleEn}
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
@@ -939,12 +934,10 @@ function EnvironmentalServicesView({ ar }: { ar: boolean }) {
 
             {/* Service Hero Image Banner */}
             <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-secondary mt-4">
-              <img
-                src={encodeURI(activeService.image)}
-                alt={ar ? activeService.titleAr : activeService.titleEn}
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = "/placeholder.svg";
-                }}
+              <ServiceIllustration
+                serviceId={activeService.id}
+                sector="environmental"
+                title={ar ? activeService.titleAr : activeService.titleEn}
                 className="size-full object-cover"
               />
             </div>

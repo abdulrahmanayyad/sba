@@ -28,6 +28,7 @@ import {
 
 import { HomeMotion, HomeReveal as Reveal } from "@/components/home/home-motion";
 import { AnimatedStatistic } from "@/components/site/animated-statistic";
+import { AboutWhoWeAreIllustration } from "@/components/site/editorial-illustrations";
 import { useLanguage } from "@/i18n/language-context";
 import { cn } from "@/lib/utils";
 import { highlightBrand } from "@/components/site/brand-text";
@@ -122,12 +123,8 @@ export function AboutPage() {
 
             <Reveal delay={0.15}>
               <div className="relative overflow-hidden rounded-2xl border border-border bg-card/40 shadow-sm">
-                <img
-                  src={divisions.find((d) => d.slug === "construction")?.image}
-                  alt="SAMI BIN AYYAD GROUP Corporate"
-                  loading="lazy"
-                  width={944}
-                  height={704}
+                <AboutWhoWeAreIllustration
+                  title={ar ? "مجموعة سامي بن عياد — من نحن" : "SAMI BIN AYYAD GROUP Corporate"}
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
