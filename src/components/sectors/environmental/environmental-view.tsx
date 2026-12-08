@@ -933,12 +933,12 @@ function EnvironmentalServicesView({ ar }: { ar: boolean }) {
             </DialogHeader>
 
             {/* Service Hero Image Banner */}
-            <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-secondary mt-4">
+            <div className="relative h-48 sm:h-56 w-full shrink-0 rounded-2xl overflow-hidden bg-secondary mt-2">
               <ServiceIllustration
                 serviceId={activeService.id}
                 sector="environmental"
                 title={ar ? activeService.titleAr : activeService.titleEn}
-                className="size-full object-cover"
+                className="block size-full object-cover"
               />
             </div>
 

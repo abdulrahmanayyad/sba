@@ -41,8 +41,8 @@ export function GroupPage() {
         <div className="group-hero-overlay absolute inset-0 bg-gradient-to-b from-white/35 via-white/10 to-[#FAFDFB]/75 pointer-events-none" />
         <div className="site-container relative flex min-h-[inherit] flex-col justify-center py-14 sm:py-20 z-10">
           <div>
-            <div data-hero-reveal className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text backdrop-blur-md shadow-sm">
-              <span className="size-1.5 rounded-full bg-brand-orange animate-pulse" />
+            <div data-hero-reveal className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-green/25 bg-white/95 px-4 py-1.5 text-xs font-bold tracking-wide text-brand-green-text shadow-sm">
+              <span className="size-1.5 rounded-full bg-brand-orange" />
               <span>{ar ? "مجموعة سامي بن عياد" : "SAMI BIN AYYAD GROUP"}</span>
             </div>
             <h1 data-hero-reveal className="mt-4 max-w-4xl font-head text-[clamp(1.85rem,3.5vw,3rem)] font-extrabold leading-tight text-slate-900">

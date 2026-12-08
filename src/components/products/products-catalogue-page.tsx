@@ -889,18 +889,18 @@ export function ProductsCataloguePage() {
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="mt-6 aspect-video w-full rounded-2xl overflow-hidden bg-secondary">
+              <div className="mt-4 h-48 sm:h-56 w-full shrink-0 rounded-2xl overflow-hidden bg-secondary">
                 {activeProductDetail.sector === "apparel" ? (
                   <ApparelProductIllustration
                     productId={activeProductDetail.id}
                     title={ar ? activeProductDetail.nameAr : activeProductDetail.nameEn}
-                    className="size-full object-cover"
+                    className="block size-full object-cover"
                   />
                 ) : (
                   <FoodProductIllustration
                     categoryKey={activeProductDetail.categoryKey || activeProductDetail.id}
                     title={ar ? activeProductDetail.nameAr : activeProductDetail.nameEn}
-                    className="size-full object-cover"
+                    className="block size-full object-cover"
                   />
                 )}
               </div>

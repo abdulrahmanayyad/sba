@@ -712,7 +712,7 @@ export function GlobalMarketsHeroIllustration({
     <svg
       viewBox="0 0 1200 460"
       preserveAspectRatio="xMidYMid slice"
-      className={className}
+      className={`${className} rtl:-scale-x-100`}
       role="img"
       aria-label={title}
     >
@@ -740,48 +740,43 @@ export function GlobalMarketsHeroIllustration({
       <rect width="1200" height="460" fill="url(#gm-hero-glow-g)" />
       <rect width="1200" height="460" fill="url(#gm-hero-glow-o)" />
 
-      {/* Full-Width Global Markets Composition (Left Analytics + Center Trade Arcs + Right Globe) */}
+      {/* Global Markets Composition (clean text zone on start side; analytics + globe on opposite side) */}
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {/* Left Side: Rising Market Analytics Bars & Trend Curve */}
-        <g stroke="#16876C" strokeOpacity="0.42" strokeWidth="2">
-          <rect x="78" y="318" width="32" height="78" rx="5" fill="#16876C" fillOpacity="0.12" />
-          <rect x="124" y="282" width="32" height="114" rx="5" fill="#16876C" fillOpacity="0.15" />
-          <rect x="170" y="242" width="32" height="154" rx="5" fill="#16876C" fillOpacity="0.18" />
-          <rect x="216" y="196" width="32" height="200" rx="5" fill="#16876C" fillOpacity="0.22" />
-          <rect x="262" y="156" width="32" height="240" rx="5" fill="#E68A1E" fillOpacity="0.16" stroke="#E68A1E" strokeOpacity="0.55" />
-          <line x1="58" y1="396" x2="322" y2="396" strokeWidth="2.4" />
-          <path d="M94 294 L140 256 L186 218 L232 170 L278 124" stroke="#E68A1E" strokeOpacity="0.72" strokeWidth="2.6" />
-          <polyline points="262,124 278,124 278,140" stroke="#E68A1E" strokeOpacity="0.72" strokeWidth="2.6" />
+        {/* Subtle full-width baseline */}
+        <line x1="60" y1="386" x2="1140" y2="386" stroke="#16876C" strokeOpacity="0.35" strokeWidth="2.4" />
+
+        {/* Analytics Bars & Rising Trend Arrow (opposite text side) */}
+        <g stroke="#16876C" strokeOpacity="0.48" strokeWidth="2">
+          <rect x="612" y="316" width="28" height="70" rx="5" fill="#16876C" fillOpacity="0.12" />
+          <rect x="652" y="280" width="28" height="106" rx="5" fill="#16876C" fillOpacity="0.16" />
+          <rect x="692" y="242" width="28" height="144" rx="5" fill="#16876C" fillOpacity="0.20" />
+          <rect x="732" y="198" width="28" height="188" rx="5" fill="#E68A1E" fillOpacity="0.16" stroke="#E68A1E" strokeOpacity="0.62" />
+          <path d="M626 294 L666 258 L706 220 L746 168" stroke="#E68A1E" strokeOpacity="0.78" strokeWidth="2.6" />
+          <polyline points="732,168 746,168 746,182" stroke="#E68A1E" strokeOpacity="0.78" strokeWidth="2.6" />
         </g>
 
-        {/* Center-Spanning Trade Route Arcs Connecting Left & Right */}
-        <path d="M180 120 Q520 36 895 165" stroke="#16876C" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="7 6" />
-        <path d="M278 240 Q580 358 895 275" stroke="#E68A1E" strokeOpacity="0.52" strokeWidth="2" strokeDasharray="6 6" />
-        <path d="M410 175 Q650 112 975 192" stroke="#16876C" strokeOpacity="0.35" strokeWidth="1.6" />
+        {/* Connecting Trade Route Arcs */}
+        <path d="M746 168 Q836 104 940 164" stroke="#E68A1E" strokeOpacity="0.6" strokeWidth="2" strokeDasharray="6 6" />
+        <path d="M760 278 Q852 332 958 268" stroke="#16876C" strokeOpacity="0.48" strokeWidth="1.8" strokeDasharray="6 6" />
 
-        {/* Center Subtle Compass & Nodes */}
-        <circle cx="560" cy="230" r="68" stroke="#16876C" strokeOpacity="0.16" strokeWidth="1.5" strokeDasharray="8 6" />
-        <circle cx="560" cy="230" r="5" fill="#E68A1E" />
-        <circle cx="410" cy="175" r="4.5" fill="#16876C" />
-
-        {/* Right Side: Wireframe Globe & Strategic Market Nodes */}
+        {/* Wireframe Globe & Strategic Market Nodes */}
         <g stroke="#16876C" strokeOpacity="0.52" strokeWidth="2">
-          <circle cx="910" cy="225" r="148" fill="#16876C" fillOpacity="0.09" />
-          <ellipse cx="910" cy="225" rx="74" ry="148" />
-          <ellipse cx="910" cy="225" rx="122" ry="148" strokeOpacity="0.32" />
-          <line x1="762" y1="225" x2="1058" y2="225" />
-          <path d="M780 156 Q910 186 1040 156" />
-          <path d="M780 294 Q910 264 1040 294" />
+          <circle cx="956" cy="222" r="134" fill="#16876C" fillOpacity="0.09" />
+          <ellipse cx="956" cy="222" rx="66" ry="134" />
+          <ellipse cx="956" cy="222" rx="110" ry="134" strokeOpacity="0.32" />
+          <line x1="822" y1="222" x2="1090" y2="222" />
+          <path d="M840 158 Q956 186 1072 158" />
+          <path d="M840 286 Q956 258 1072 286" />
         </g>
 
         {/* Strategic Market Nodes */}
         <g>
-          <circle cx="895" cy="165" r="6.5" fill="#E68A1E" />
-          <circle cx="895" cy="165" r="15" stroke="#E68A1E" strokeOpacity="0.45" strokeWidth="1.6" />
-          <circle cx="975" cy="192" r="5" fill="#16876C" />
-          <circle cx="975" cy="192" r="12" stroke="#16876C" strokeOpacity="0.35" strokeWidth="1.5" />
-          <circle cx="845" cy="268" r="5" fill="#16876C" />
-          <circle cx="1055" cy="225" r="5" fill="#E68A1E" />
+          <circle cx="940" cy="164" r="6" fill="#E68A1E" />
+          <circle cx="940" cy="164" r="14" stroke="#E68A1E" strokeOpacity="0.45" strokeWidth="1.6" />
+          <circle cx="1018" cy="192" r="5" fill="#16876C" />
+          <circle cx="1018" cy="192" r="11" stroke="#16876C" strokeOpacity="0.35" strokeWidth="1.5" />
+          <circle cx="900" cy="264" r="5" fill="#16876C" />
+          <circle cx="1076" cy="222" r="5" fill="#E68A1E" />
         </g>
 
         {/* Architectural Corner Registration Marks */}
@@ -1260,7 +1255,7 @@ export function PageHeroIllustration({
     <svg
       viewBox="0 0 1200 460"
       preserveAspectRatio="xMidYMid slice"
-      className={className}
+      className={`${className} rtl:-scale-x-100`}
       role="img"
       aria-label={title}
     >
@@ -1299,175 +1294,219 @@ export function PageHeroIllustration({
 
         {variant === "trade" && (
           <g>
-            {/* Left Side: Export Containers & Port Logistics */}
-            <g stroke={th.warm} strokeOpacity="0.6" strokeWidth="2.2">
-              <rect x="76" y="316" width="84" height="44" rx="5" fill={th.warm} fillOpacity="0.14" />
-              <rect x="172" y="316" width="84" height="44" rx="5" fill={th.accent} fillOpacity="0.14" stroke={th.accent} />
-              <rect x="124" y="262" width="84" height="44" rx="5" fill={th.warm} fillOpacity="0.16" />
-              <line x1="56" y1="360" x2="292" y2="360" stroke={th.accent} strokeWidth="2.6" />
+            {/* Subtle full-width baseline */}
+            <line x1="60" y1="386" x2="1140" y2="386" stroke={th.accent} strokeOpacity="0.35" strokeWidth="2.4" />
+            {/* Artwork composed cleanly on the side opposite the text (left in RTL, right in LTR) */}
+            {/* Global Trade Globe */}
+            <circle cx="745" cy="222" r="126" stroke={th.accent} strokeOpacity="0.52" strokeWidth="2.2" fill={th.accent} fillOpacity="0.08" />
+            <ellipse cx="745" cy="222" rx="60" ry="126" stroke={th.accent} strokeOpacity="0.42" strokeWidth="1.8" />
+            <line x1="619" y1="222" x2="871" y2="222" stroke={th.accent} strokeOpacity="0.42" strokeWidth="1.8" />
+            <path d="M636 160 Q745 188 854 160" stroke={th.accent} strokeOpacity="0.38" strokeWidth="1.6" />
+            <path d="M636 284 Q745 256 854 284" stroke={th.accent} strokeOpacity="0.38" strokeWidth="1.6" />
+            {/* Trade Route Arcs */}
+            <path d="M745 166 Q880 96 1018 226" stroke={th.warm} strokeOpacity="0.72" strokeWidth="2.2" strokeDasharray="6 6" />
+            <circle cx="745" cy="166" r="5.5" fill={th.warm} />
+            <circle cx="808" cy="246" r="4.8" fill={th.accent} />
+            {/* Export Shipping Containers */}
+            <g stroke={th.warm} strokeOpacity="0.65" strokeWidth="2.2">
+              <rect x="928" y="322" width="78" height="42" rx="5" fill={th.warm} fillOpacity="0.14" />
+              <rect x="1014" y="322" width="78" height="42" rx="5" fill={th.accent} fillOpacity="0.14" stroke={th.accent} />
+              <rect x="970" y="272" width="78" height="42" rx="5" fill={th.warm} fillOpacity="0.16" />
+              <line x1="912" y1="364" x2="1108" y2="364" stroke={th.accent} strokeWidth="2.6" />
             </g>
-            {/* Full-Width Trade Route Arcs */}
-            <path d="M166 262 Q510 56 910 168" stroke={th.warm} strokeOpacity="0.65" strokeWidth="2.2" strokeDasharray="7 6" />
-            <path d="M256 320 Q590 388 978 248" stroke={th.accent} strokeOpacity="0.52" strokeWidth="2" strokeDasharray="6 6" />
-            <circle cx="540" cy="148" r="5" fill={th.warm} />
-            {/* Right Side: Global Trade Compass & Globe */}
-            <circle cx="910" cy="225" r="144" stroke={th.accent} strokeOpacity="0.52" strokeWidth="2" fill={th.accent} fillOpacity="0.08" />
-            <ellipse cx="910" cy="225" rx="70" ry="144" stroke={th.accent} strokeOpacity="0.45" strokeWidth="1.8" />
-            <line x1="766" y1="225" x2="1054" y2="225" stroke={th.accent} strokeOpacity="0.45" strokeWidth="1.8" />
-            <path d="M786 156 Q910 186 1034 156" stroke={th.accent} strokeOpacity="0.4" strokeWidth="1.6" />
-            <path d="M786 294 Q910 264 1034 294" stroke={th.accent} strokeOpacity="0.4" strokeWidth="1.6" />
-            <circle cx="910" cy="168" r="6.5" fill={th.warm} />
-            <circle cx="978" cy="248" r="5.5" fill={th.accent} />
           </g>
         )}
 
         {variant === "investor" && (
           <g>
-            {/* Left Side: Capital Growth Pillars */}
-            <g stroke={th.accent} strokeOpacity="0.5" strokeWidth="2.2">
-              <rect x="82" y="302" width="44" height="90" rx="5" fill={th.accent} fillOpacity="0.12" />
-              <rect x="144" y="256" width="44" height="136" rx="5" fill={th.accent} fillOpacity="0.16" />
-              <rect x="206" y="206" width="44" height="186" rx="5" fill={th.accent} fillOpacity="0.20" />
-              <rect x="268" y="152" width="44" height="240" rx="5" fill={th.warm} fillOpacity="0.18" stroke={th.warm} />
-              <line x1="60" y1="392" x2="340" y2="392" strokeWidth="2.6" />
+            {/* Subtle full-width baseline */}
+            <line x1="60" y1="386" x2="1140" y2="386" stroke={th.accent} strokeOpacity="0.35" strokeWidth="2.4" />
+            {/* Capital Growth Pillars (opposite text side) */}
+            <g stroke={th.accent} strokeOpacity="0.54" strokeWidth="2.2">
+              <rect x="616" y="302" width="38" height="84" rx="5" fill={th.accent} fillOpacity="0.12" />
+              <rect x="668" y="258" width="38" height="128" rx="5" fill={th.accent} fillOpacity="0.16" />
+              <rect x="720" y="210" width="38" height="176" rx="5" fill={th.accent} fillOpacity="0.20" />
+              <rect x="772" y="160" width="38" height="226" rx="5" fill={th.warm} fillOpacity="0.18" stroke={th.warm} />
             </g>
-            {/* Center-Spanning Equity Growth Curve */}
-            <path d="M104 276 Q460 110 880 156" stroke={th.warm} strokeOpacity="0.65" strokeWidth="2.6" strokeDasharray="8 6" />
-            <circle cx="520" cy="144" r="5.5" fill={th.warm} />
-            {/* Right Side: Governance Shield & Partnership Rings */}
-            <circle cx="780" cy="235" r="76" stroke={th.accent} strokeOpacity="0.35" strokeWidth="2" />
-            <circle cx="852" cy="235" r="76" stroke={th.warm} strokeOpacity="0.42" strokeWidth="2" />
-            <path d="M1010 124 L1086 152 V218 C1086 266 1052 298 1010 316 C968 298 934 266 934 218 V152 Z" stroke={th.accent} strokeOpacity="0.6" strokeWidth="2.4" fill={th.accent} fillOpacity="0.10" />
-            <path d="M980 220 L1002 242 L1042 198" stroke={th.warm} strokeWidth="3.2" />
+            {/* Equity Growth Trend Curve */}
+            <path d="M635 282 Q718 206 791 142" stroke={th.warm} strokeOpacity="0.78" strokeWidth="2.6" strokeDasharray="6 5" />
+            <circle cx="791" cy="142" r="5.5" fill={th.warm} />
+            {/* Governance Shield & Partnership Rings */}
+            <circle cx="918" cy="236" r="56" stroke={th.accent} strokeOpacity="0.32" strokeWidth="2" />
+            <circle cx="964" cy="236" r="56" stroke={th.warm} strokeOpacity="0.38" strokeWidth="2" />
+            <path d="M1018 136 L1088 162 V222 C1088 266 1056 296 1018 312 C980 296 948 266 948 222 V162 Z" stroke={th.accent} strokeOpacity="0.62" strokeWidth="2.4" fill={th.accent} fillOpacity="0.10" />
+            <path d="M992 224 L1012 244 L1048 202" stroke={th.warm} strokeWidth="3.2" />
           </g>
         )}
 
         {variant === "downloads" && (
           <g>
-            {/* Left Side: Technical Blueprint & Verification Grid */}
-            <rect x="78" y="114" width="210" height="260" rx="14" stroke={th.accent} strokeOpacity="0.42" strokeWidth="2" fill={th.accent} fillOpacity="0.08" />
-            <line x1="112" y1="164" x2="254" y2="164" stroke={th.accent} strokeOpacity="0.5" strokeWidth="2.2" />
-            <line x1="112" y1="196" x2="232" y2="196" stroke={th.accent} strokeOpacity="0.38" strokeWidth="2" />
-            <line x1="112" y1="228" x2="246" y2="228" stroke={th.accent} strokeOpacity="0.38" strokeWidth="2" />
-            <rect x="112" y="264" width="142" height="72" rx="8" stroke={th.warm} strokeOpacity="0.55" strokeWidth="2" fill={th.warm} fillOpacity="0.10" />
-            {/* Center Transfer Flow */}
-            <path d="M294 244 H768" stroke={th.accent} strokeOpacity="0.35" strokeWidth="2" strokeDasharray="8 6" />
-            <circle cx="540" cy="244" r="30" stroke={th.warm} strokeOpacity="0.5" strokeWidth="2" fill={th.warm} fillOpacity="0.10" />
-            <path d="M540 232 V256 M530 246 L540 258 L550 246" stroke={th.warm} strokeWidth="2.4" />
-            {/* Right Side: Official Corporate Dossiers */}
-            <rect x="786" y="84" width="196" height="252" rx="14" stroke={th.accent} strokeOpacity="0.35" strokeWidth="2" fill={th.accent} fillOpacity="0.06" />
-            <rect x="814" y="110" width="196" height="252" rx="14" stroke={th.accent} strokeOpacity="0.58" strokeWidth="2.4" fill={th.accent} fillOpacity="0.10" />
-            <line x1="848" y1="162" x2="976" y2="162" stroke={th.accent} strokeOpacity="0.55" strokeWidth="2.2" />
-            <line x1="848" y1="192" x2="954" y2="192" stroke={th.accent} strokeOpacity="0.42" strokeWidth="2" />
-            <circle cx="912" cy="284" r="36" stroke={th.warm} strokeOpacity="0.72" strokeWidth="2.4" fill={th.warm} fillOpacity="0.14" />
-            <path d="M912 266 V298 M898 286 L912 300 L926 286" stroke={th.warm} strokeWidth="2.8" />
+            {/* Subtle full-width baseline */}
+            <line x1="60" y1="386" x2="1140" y2="386" stroke={th.accent} strokeOpacity="0.35" strokeWidth="2.4" />
+            {/* Official Corporate Dossiers (opposite text side) */}
+            <rect x="640" y="96" width="184" height="240" rx="14" stroke={th.accent} strokeOpacity="0.36" strokeWidth="2" fill={th.accent} fillOpacity="0.06" />
+            <rect x="668" y="122" width="184" height="240" rx="14" stroke={th.accent} strokeOpacity="0.58" strokeWidth="2.4" fill={th.accent} fillOpacity="0.10" />
+            <line x1="700" y1="170" x2="820" y2="170" stroke={th.accent} strokeOpacity="0.55" strokeWidth="2.2" />
+            <line x1="700" y1="200" x2="796" y2="200" stroke={th.accent} strokeOpacity="0.42" strokeWidth="2" />
+            <line x1="700" y1="230" x2="812" y2="230" stroke={th.accent} strokeOpacity="0.36" strokeWidth="2" />
+            <rect x="700" y="266" width="120" height="58" rx="8" stroke={th.warm} strokeOpacity="0.55" strokeWidth="2" fill={th.warm} fillOpacity="0.10" />
+            {/* Dashed Connector & Circular Download Badge */}
+            <line x1="852" y1="236" x2="932" y2="236" stroke={th.accent} strokeOpacity="0.4" strokeWidth="2" strokeDasharray="6 6" />
+            <circle cx="998" cy="236" r="64" stroke={th.warm} strokeOpacity="0.68" strokeWidth="2.4" fill={th.warm} fillOpacity="0.12" />
+            <path d="M998 202 V248 M978 232 L998 252 L1018 232" stroke={th.warm} strokeWidth="3" />
+            <path d="M972 266 H1024" stroke={th.accent} strokeWidth="2.6" />
           </g>
         )}
 
         {variant === "join" && (
           <g>
-            {/* Full-Width Connected Talent & Career Architecture */}
-            <g stroke={th.accent} strokeOpacity="0.45" strokeWidth="2">
-              <circle cx="168" cy="170" r="32" fill={th.accent} fillOpacity="0.12" />
-              <circle cx="290" cy="306" r="28" fill={th.warm} fillOpacity="0.14" stroke={th.warm} />
-              <circle cx="530" cy="156" r="24" fill={th.accent} fillOpacity="0.10" />
-              <circle cx="760" cy="316" r="26" fill={th.accent} fillOpacity="0.12" />
-              <circle cx="1038" cy="150" r="28" fill={th.accent} fillOpacity="0.12" />
-              <circle cx="1038" cy="316" r="26" fill={th.warm} fillOpacity="0.14" stroke={th.warm} />
-              <path d="M196 188 L266 284 M314 288 L508 172 M552 164 L854 214 M784 302 L860 242 M926 196 L1012 160 M926 244 L1014 302" strokeDasharray="6 6" />
+            {/* Subtle full-width baseline */}
+            <line x1="60" y1="386" x2="1140" y2="386" stroke={th.accent} strokeOpacity="0.35" strokeWidth="2.4" />
+            {/* Connected Talent & Career Network (opposite text side) */}
+            <g stroke={th.accent} strokeOpacity="0.48" strokeWidth="2">
+              <path d="M686 164 L820 212 M686 306 L822 250 M904 202 L1016 154 M904 248 L1018 306 M862 178 V124" strokeDasharray="6 6" />
+              <circle cx="662" cy="156" r="28" fill={th.accent} fillOpacity="0.12" />
+              <circle cx="662" cy="314" r="26" fill={th.warm} fillOpacity="0.14" stroke={th.warm} />
+              <circle cx="862" cy="100" r="24" fill={th.accent} fillOpacity="0.10" />
+              <circle cx="1042" cy="146" r="28" fill={th.accent} fillOpacity="0.12" />
+              <circle cx="1042" cy="314" r="26" fill={th.warm} fillOpacity="0.14" stroke={th.warm} />
             </g>
-            <circle cx="892" cy="220" r="48" stroke={th.warm} strokeOpacity="0.75" strokeWidth="2.6" fill={th.warm} fillOpacity="0.14" />
-            <circle cx="892" cy="208" r="14" stroke={th.warm} strokeWidth="2.4" />
-            <path d="M868 248 C870 230 914 230 916 248" stroke={th.warm} strokeWidth="2.4" />
+            {/* Central Talent Hub */}
+            <circle cx="862" cy="228" r="50" stroke={th.warm} strokeOpacity="0.78" strokeWidth="2.6" fill={th.warm} fillOpacity="0.14" />
+            <circle cx="862" cy="214" r="14" stroke={th.warm} strokeWidth="2.4" />
+            <path d="M838 256 C840 236 884 236 886 256" stroke={th.warm} strokeWidth="2.4" />
           </g>
         )}
 
         {variant === "construction" && (
           <g stroke={th.accent} strokeOpacity="0.55" strokeWidth="2.4">
-            <line x1="60" y1="386" x2="1140" y2="386" strokeWidth="3" />
-            {/* Left Skyline & Bridge */}
-            <rect x="92" y="220" width="84" height="166" rx="5" fill={th.accent} fillOpacity="0.12" />
-            <line x1="110" y1="254" x2="158" y2="254" strokeOpacity="0.45" />
-            <line x1="110" y1="288" x2="158" y2="288" strokeOpacity="0.45" />
-            <line x1="110" y1="322" x2="158" y2="322" strokeOpacity="0.45" />
-            <path d="M204 342 H496" strokeWidth="2.8" />
-            <path d="M220 386 Q282 316 344 386" fill={th.accent} fillOpacity="0.10" />
-            <path d="M356 386 Q418 316 480 386" fill={th.accent} fillOpacity="0.10" />
-            {/* Center-Right Stepped Tower */}
-            <path d="M680 386 V126 H736 V96 H778 V126 H812 V386 Z" fill={th.accent} fillOpacity="0.15" />
-            <line x1="757" y1="96" x2="757" y2="58" />
-            <line x1="700" y1="164" x2="792" y2="164" strokeOpacity="0.45" />
-            <line x1="700" y1="202" x2="792" y2="202" strokeOpacity="0.45" />
-            <line x1="700" y1="240" x2="792" y2="240" strokeOpacity="0.45" />
-            <line x1="700" y1="278" x2="792" y2="278" strokeOpacity="0.45" />
-            {/* Right Tower Crane */}
-            <rect x="912" y="114" width="24" height="272" fill={th.accent} fillOpacity="0.10" />
-            <path d="M862 114 H1084 L924 74 Z" stroke={th.warm} strokeOpacity="0.8" />
-            <line x1="1036" y1="114" x2="1036" y2="196" stroke={th.warm} strokeDasharray="5 5" />
-            <rect x="998" y="196" width="76" height="20" rx="3" stroke={th.warm} fill={th.warm} fillOpacity="0.18" />
+            {/* Subtle full-width baseline */}
+            <line x1="60" y1="386" x2="1140" y2="386" strokeWidth="2.6" strokeOpacity="0.45" />
+            {/* Artwork composed cleanly on the side opposite the hero text (left in RTL, right in LTR) */}
+            {/* Arch Bridge */}
+            <path d="M560 344 H744" strokeWidth="2.6" />
+            <path d="M572 386 Q614 324 656 386" fill={th.accent} fillOpacity="0.10" />
+            <path d="M660 386 Q702 324 744 386" fill={th.accent} fillOpacity="0.10" />
+            {/* Stepped Architectural Tower */}
+            <path d="M768 386 V128 H822 V98 H864 V128 H896 V386 Z" fill={th.accent} fillOpacity="0.15" />
+            <line x1="843" y1="98" x2="843" y2="62" />
+            <line x1="786" y1="166" x2="878" y2="166" strokeOpacity="0.45" />
+            <line x1="786" y1="204" x2="878" y2="204" strokeOpacity="0.45" />
+            <line x1="786" y1="242" x2="878" y2="242" strokeOpacity="0.45" />
+            <line x1="786" y1="280" x2="878" y2="280" strokeOpacity="0.45" />
+            {/* Tower Crane (kept safely within x <= 1110 to prevent edge clipping) */}
+            <rect x="954" y="116" width="22" height="270" fill={th.accent} fillOpacity="0.10" />
+            <path d="M908 116 H1110 L965 76 Z" stroke={th.warm} strokeOpacity="0.82" />
+            <line x1="1066" y1="116" x2="1066" y2="196" stroke={th.warm} strokeDasharray="5 5" />
+            <rect x="1032" y="196" width="68" height="20" rx="3" stroke={th.warm} fill={th.warm} fillOpacity="0.18" />
           </g>
         )}
 
         {variant === "environmental" && (
           <g stroke={th.accent} strokeOpacity="0.58" strokeWidth="2.4">
             {/* Rolling Hills Full Width */}
-            <path d="M40 386 Q320 318 620 356 T1160 386" fill={th.accent} fillOpacity="0.08" />
-            <line x1="40" y1="386" x2="1160" y2="386" strokeWidth="3" />
-            {/* Left Solar Array & Sun */}
-            <circle cx="164" cy="116" r="28" stroke={th.warm} fill={th.warm} fillOpacity="0.18" />
-            <polygon points="104,334 256,334 234,248 126,248" fill={th.accent} fillOpacity="0.14" />
-            <line x1="180" y1="248" x2="180" y2="334" strokeWidth="2" />
-            <line x1="116" y1="291" x2="244" y2="291" strokeWidth="2" />
-            <line x1="180" y1="334" x2="180" y2="386" />
-            {/* Center Wind Turbine */}
-            <line x1="520" y1="168" x2="520" y2="386" strokeWidth="3" />
-            <circle cx="520" cy="168" r="6" fill={th.accent} />
-            <path d="M520 162 L514 92 L526 162 M525 171 L584 204 L518 175 M515 171 L458 206 L522 175" fill={th.accent} fillOpacity="0.16" />
-            {/* Right Circular Economy Leaf Ring */}
-            <circle cx="910" cy="216" r="122" strokeDasharray="10 8" strokeOpacity="0.42" />
-            <path d="M842 274 C842 188 906 142 978 142 C978 212 932 274 842 274 Z" fill={th.accent} fillOpacity="0.18" />
-            <path d="M842 274 Q904 214 960 164" stroke={th.warm} strokeWidth="2.6" />
+            <path d="M40 386 Q320 332 620 356 T1160 386" fill={th.accent} fillOpacity="0.07" />
+            <line x1="40" y1="386" x2="1160" y2="386" strokeWidth="2.6" strokeOpacity="0.45" />
+
+            {/* Light Minimal Wind Turbine behind the text side (right in RTL, left in LTR) for high readability */}
+            <g strokeOpacity="0.34">
+              <line x1="210" y1="176" x2="210" y2="386" strokeWidth="2.6" />
+              <circle cx="210" cy="176" r="5.5" fill={th.accent} fillOpacity="0.45" />
+              <path
+                d="M210 170 L204 102 L216 170 M215 179 L272 210 L208 183 M205 179 L150 212 L212 183"
+                fill={th.accent}
+                fillOpacity="0.10"
+              />
+            </g>
+
+            {/* Focal Artwork on the side opposite the text (left in RTL, right in LTR) */}
+            {/* Circular Economy Leaf Ring */}
+            <circle cx="786" cy="218" r="112" strokeDasharray="10 8" strokeOpacity="0.42" />
+            <path d="M722 272 C722 192 782 148 850 148 C850 214 806 272 722 272 Z" fill={th.accent} fillOpacity="0.18" />
+            <path d="M722 272 Q780 216 834 168" stroke={th.warm} strokeWidth="2.6" />
+
+            {/* Sun & Solar Array */}
+            <circle cx="1032" cy="116" r="26" stroke={th.warm} fill={th.warm} fillOpacity="0.18" />
+            <polygon points="956,334 1100,334 1080,254 976,254" fill={th.accent} fillOpacity="0.14" />
+            <line x1="1028" y1="254" x2="1028" y2="334" strokeWidth="2" />
+            <line x1="966" y1="294" x2="1090" y2="294" strokeWidth="2" />
+            <line x1="1028" y1="334" x2="1028" y2="386" />
           </g>
         )}
 
         {variant === "garment" && (
           <g stroke={th.accent} strokeOpacity="0.58" strokeWidth="2.4">
-            {/* Full-Width Stitched Seam Wave */}
-            <path d="M50 356 Q340 292 640 352 T1150 340" stroke={th.warm} strokeOpacity="0.65" strokeDasharray="9 7" />
-            {/* Left Yarn Cones & Tailor Shears */}
-            <path d="M112 318 L134 176 H178 L200 318 Z" fill={th.accent} fillOpacity="0.14" />
-            <ellipse cx="156" cy="176" rx="22" ry="6" fill={th.accent} fillOpacity="0.18" />
-            <ellipse cx="156" cy="318" rx="44" ry="9" fill={th.accent} fillOpacity="0.16" />
-            <circle cx="272" cy="284" r="16" fill={th.warm} fillOpacity="0.14" stroke={th.warm} />
-            <circle cx="310" cy="296" r="16" fill={th.warm} fillOpacity="0.14" stroke={th.warm} />
-            <line x1="284" y1="270" x2="342" y2="196" stroke={th.warm} />
-            <line x1="298" y1="284" x2="346" y2="218" stroke={th.warm} />
-            {/* Right Tailored Garment + Fabric Roll */}
-            <path d="M840 76 A12 12 0 1 1 850 88 L840 98 L776 126 H904 L840 98" stroke={th.warm} />
-            <path d="M780 126 L840 146 L900 126 L958 164 L938 290 L904 284 L900 198 L894 322 H786 L780 198 L776 284 L742 290 L722 164 Z" fill={th.accent} fillOpacity="0.14" />
-            <line x1="840" y1="146" x2="840" y2="322" strokeOpacity="0.48" />
-            <ellipse cx="1032" cy="242" rx="22" ry="48" fill={th.accent} fillOpacity="0.16" />
-            <path d="M1032 194 H1116 C1128 194 1138 216 1138 242 C1138 268 1128 290 1116 290 H1032" fill={th.accent} fillOpacity="0.10" />
+            {/* Subtle Stitched Seam Wave near bottom (keeps text area completely clean) */}
+            <path d="M50 386 Q340 362 640 384 T1150 374" stroke={th.warm} strokeOpacity="0.52" strokeDasharray="9 7" />
+
+            {/* Artwork composed cleanly on the side opposite the text (left in RTL, right in LTR) */}
+            {/* Tailored Garment on Wooden Hanger */}
+            <path d="M736 92 A12 12 0 1 1 748 104 L736 114 L674 142 H798 L736 114" stroke={th.warm} />
+            <path
+              d="M678 142 L736 162 L794 142 L846 178 L828 294 L796 288 L792 210 L786 334 H686 L680 210 L676 288 L644 294 L626 178 Z"
+              fill={th.accent}
+              fillOpacity="0.14"
+            />
+            <line x1="736" y1="162" x2="736" y2="334" strokeOpacity="0.45" />
+
+            {/* Spool / Yarn Cone with Wrapped Thread Lines */}
+            <path d="M894 334 L912 204 H948 L966 334 Z" fill={th.accent} fillOpacity="0.14" />
+            <ellipse cx="930" cy="204" rx="18" ry="5.5" fill={th.accent} fillOpacity="0.20" />
+            <ellipse cx="930" cy="334" rx="36" ry="7.5" fill={th.accent} fillOpacity="0.16" />
+            <line x1="908" y1="238" x2="952" y2="238" strokeOpacity="0.4" strokeWidth="1.6" />
+            <line x1="904" y1="268" x2="956" y2="268" strokeOpacity="0.4" strokeWidth="1.6" />
+            <line x1="900" y1="298" x2="960" y2="298" strokeOpacity="0.4" strokeWidth="1.6" />
+
+            {/* Properly Crossed Tailor Shears */}
+            <g stroke={th.warm} strokeOpacity="0.82">
+              <circle cx="1018" cy="316" r="15" fill={th.warm} fillOpacity="0.14" />
+              <circle cx="1066" cy="316" r="15" fill={th.warm} fillOpacity="0.14" />
+              {/* Crossing blades meeting cleanly at pivot (1042, 260) */}
+              <line x1="1024" y1="302" x2="1076" y2="194" strokeWidth="2.6" />
+              <line x1="1060" y1="302" x2="1008" y2="194" strokeWidth="2.6" />
+              <circle cx="1042" cy="264" r="3.5" fill={th.warm} />
+            </g>
           </g>
         )}
 
         {variant === "food" && (
           <g stroke={th.accent} strokeOpacity="0.6" strokeWidth="2.4">
-            <line x1="50" y1="378" x2="1150" y2="378" strokeWidth="3" />
-            {/* Left Palm Frond & Dates */}
-            <path d="M156 378 Q168 248 206 138" stroke={th.warm} strokeWidth="2.8" />
-            <path d="M206 138 Q148 114 102 146 M206 138 Q262 114 306 150" stroke={th.warm} />
-            <ellipse cx="176" cy="216" rx="12" ry="18" fill={th.accent} fillOpacity="0.18" />
-            <ellipse cx="200" cy="228" rx="12" ry="18" fill={th.accent} fillOpacity="0.18" />
-            <ellipse cx="222" cy="216" rx="12" ry="18" fill={th.accent} fillOpacity="0.18" />
-            {/* Center Botanical Wheat & Honeycomb */}
-            <polygon points="520,170 546,154 572,170 572,200 546,216 520,200" fill={th.accent} fillOpacity="0.12" />
-            <polygon points="572,170 598,154 624,170 624,200 598,216 572,200" fill={th.accent} fillOpacity="0.10" />
-            {/* Right Honey Jar & Olive Oil Bottle */}
-            <rect x="814" y="158" width="84" height="22" rx="6" fill={th.accent} fillOpacity="0.2" />
-            <path d="M822 180 H890 C910 198 916 232 916 282 C916 328 900 378 878 378 H834 C812 378 796 328 796 282 C796 232 802 198 822 180 Z" fill={th.accent} fillOpacity="0.14" />
-            <rect x="988" y="132" width="28" height="18" rx="4" stroke={th.warm} />
-            <path d="M992 150 V188 L964 228 V366 C964 373 969 378 976 378 H1028 C1035 378 1040 373 1040 366 V228 L1012 188 V150 Z" fill={th.warm} fillOpacity="0.14" stroke={th.warm} />
+            {/* Subtle full-width baseline */}
+            <line x1="60" y1="386" x2="1140" y2="386" strokeWidth="2.6" strokeOpacity="0.45" />
+
+            {/* Artwork composed cleanly on the side opposite the text (left in RTL, right in LTR) */}
+            {/* Artisanal Honey Jar with Honeycomb Emblem Inside */}
+            <rect x="652" y="162" width="84" height="22" rx="6" fill={th.accent} fillOpacity="0.20" />
+            <path
+              d="M660 184 H728 C748 202 754 236 754 286 C754 334 738 386 716 386 H672 C650 386 634 334 634 286 C634 236 640 202 660 184 Z"
+              fill={th.accent}
+              fillOpacity="0.14"
+            />
+            <polygon points="694,254 714,266 714,290 694,302 674,290 674,266" fill={th.warm} fillOpacity="0.16" stroke={th.warm} strokeWidth="1.8" />
+
+            {/* Extra Virgin Olive Oil Bottle */}
+            <rect x="822" y="136" width="28" height="18" rx="4" stroke={th.warm} fill={th.warm} fillOpacity="0.18" />
+            <path
+              d="M826 154 V192 L798 232 V374 C798 381 803 386 810 386 H862 C869 386 874 381 874 374 V232 L846 192 V154 Z"
+              fill={th.warm}
+              fillOpacity="0.14"
+              stroke={th.warm}
+            />
+            <rect x="814" y="264" width="44" height="56" rx="6" stroke={th.warm} strokeOpacity="0.6" strokeWidth="1.8" fill="#FFFFFF" fillOpacity="0.45" />
+
+            {/* Botanical Olive Branch & Organic Leaf Spray */}
+            <g stroke={th.warm} strokeOpacity="0.8">
+              <path d="M946 386 Q976 266 1054 156" strokeWidth="2.6" />
+              {/* Paired Botanical Leaves Attached to Stem */}
+              <path d="M976 296 Q940 272 938 242 Q968 250 976 296 Z" fill={th.warm} fillOpacity="0.16" />
+              <path d="M992 260 Q1034 252 1056 226 Q1022 222 992 260 Z" fill={th.warm} fillOpacity="0.16" />
+              <path d="M1014 218 Q984 190 986 160 Q1014 174 1014 218 Z" fill={th.warm} fillOpacity="0.16" />
+              <path d="M1032 188 Q1068 184 1090 162 Q1060 156 1032 188 Z" fill={th.warm} fillOpacity="0.16" />
+              {/* Olives / Fruit Clusters */}
+              <ellipse cx="964" cy="322" rx="9" ry="13" fill={th.accent} fillOpacity="0.22" stroke={th.accent} />
+              <ellipse cx="994" cy="304" rx="9" ry="13" fill={th.accent} fillOpacity="0.22" stroke={th.accent} />
+              <ellipse cx="1032" cy="264" rx="9" ry="13" fill={th.accent} fillOpacity="0.22" stroke={th.accent} />
+            </g>
           </g>
         )}
       </g>
@@ -1697,6 +1736,18 @@ export function SectorOverviewIllustration({
 // 9. HOMEPAGE HERO WORLD MAP EDITORIAL ILLUSTRATION
 //    (Translates "Main Home Page.png" World Map into the Architectural Editorial System)
 // ============================================================================
+// Precompute merged SVG path strings once at module load so the homepage hero map
+// renders only 2 country <path> nodes instead of 177 separate DOM elements.
+const HOME_MAP_COUNTRIES_PATH = WORLD_COUNTRIES
+  .filter((c) => c.iso2 !== "EG" && c.iso3 !== "EGY")
+  .map((c) => c.d)
+  .join(" ");
+
+const HOME_MAP_EGYPT_PATH = WORLD_COUNTRIES
+  .filter((c) => c.iso2 === "EG" || c.iso3 === "EGY")
+  .map((c) => c.d)
+  .join(" ");
+
 export function HomeHeroMapIllustration({
   title = "Building a Sustainable Future Together",
   className = "absolute inset-0 size-full object-cover pointer-events-none select-none",
@@ -1718,7 +1769,6 @@ export function HomeHeroMapIllustration({
 
   return (
     <svg
-      data-hero-image
       viewBox="0 0 1000 500"
       preserveAspectRatio="xMidYMid slice"
       className={className}
@@ -1760,22 +1810,26 @@ export function HomeHeroMapIllustration({
         strokeDasharray="3 3"
       />
 
-      {/* Crisp Natural Earth 110m Vector World Countries */}
+      {/* Crisp Natural Earth 110m Vector World Countries (merged into 2 static paths for instant paint) */}
       <g strokeLinejoin="round" strokeLinecap="round">
-        {WORLD_COUNTRIES.map((country, idx) => {
-          const isEgypt = country.iso2 === "EG" || country.iso3 === "EGY";
-          return (
-            <path
-              key={`${country.iso3 || country.iso2 || idx}-${idx}`}
-              d={country.d}
-              fill={isEgypt ? "#E68A1E" : "#16876C"}
-              fillOpacity={isEgypt ? 0.34 : 0.16}
-              stroke={isEgypt ? "#C76D08" : "#0F6E57"}
-              strokeOpacity={isEgypt ? 0.85 : 0.52}
-              strokeWidth={isEgypt ? 1.1 : 0.65}
-            />
-          );
-        })}
+        <path
+          d={HOME_MAP_COUNTRIES_PATH}
+          fill="#16876C"
+          fillOpacity={0.16}
+          stroke="#0F6E57"
+          strokeOpacity={0.52}
+          strokeWidth={0.65}
+        />
+        {HOME_MAP_EGYPT_PATH && (
+          <path
+            d={HOME_MAP_EGYPT_PATH}
+            fill="#E68A1E"
+            fillOpacity={0.34}
+            stroke="#C76D08"
+            strokeOpacity={0.85}
+            strokeWidth={1.1}
+          />
+        )}
       </g>
 
       {/* Geographically Accurate Trade & Connectivity Arcs Radiating from Egypt / Cairo */}

@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, type ReactNode, type PointerEvent } from "react";
+import { useEffect, useRef, type ReactNode, type PointerEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -19,8 +19,8 @@ export function HomeMotion({ children, variant = "apparel" }: { children: ReactN
           gsap.fromTo(element, { y: 18 }, { y: -18, ease: "none", scrollTrigger: { trigger: element, start: "top bottom", end: "bottom top", scrub: 1 } });
         });
         gsap.from("[data-hero-reveal]", { y: 36, autoAlpha: 0, duration: 1.1, stagger: 0.13, ease: "power3.out", delay: 0.1 });
-        gsap.fromTo("[data-hero-image]", { scale: 1.08 }, { scale: 1, duration: 1.8, ease: "power2.out" });
-        if (variant === "apparel" || window.matchMedia("(min-width: 768px) and (pointer: fine)").matches) {
+        if (variant === "apparel") {
+          gsap.fromTo("[data-hero-image]", { scale: 1.08 }, { scale: 1, duration: 1.8, ease: "power2.out" });
           gsap.to("[data-hero-image]", { yPercent: 8, ease: "none", scrollTrigger: { trigger: "[data-home-hero]", start: "top top", end: "bottom top", scrub: 0.8 } });
         }
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {

@@ -142,8 +142,8 @@ export function FoodSectorView({ tab = "about" }: FoodViewProps) {
   const [prefilledProduct, setPrefilledProduct] = useState<string | null>(null);
 
   useEffect(() => {
-    if (tab === "sectors") {
-      const el = document.getElementById("sectors");
+    if (tab === "sectors" || tab === "quality") {
+      const el = document.getElementById(tab);
       if (el) {
         el.scrollIntoView({ behavior: "smooth" });
       }
@@ -158,8 +158,8 @@ export function FoodSectorView({ tab = "about" }: FoodViewProps) {
 
   return (
     <div className="w-full">
-      {/* Sector Hero — Displayed on About and Sectors */}
-      {(activeTab === "about" || activeTab === "sectors") && (
+      {/* Sector Hero — Displayed on About, Sectors, and legacy Quality links */}
+      {(activeTab === "about" || activeTab === "sectors" || activeTab === "quality") && (
         <section className="relative w-full overflow-hidden text-foreground border-b border-brand-green/15 min-h-screen flex items-center">
           <PageHeroIllustration
             variant="food"
@@ -207,13 +207,12 @@ export function FoodSectorView({ tab = "about" }: FoodViewProps) {
       )}
 
       {/* Render Sub Tabs */}
-      {(activeTab === "about" || activeTab === "sectors") && (
+      {(activeTab === "about" || activeTab === "sectors" || activeTab === "quality") && (
         <FoodAboutTab
           ar={ar}
           onOpenProductDossier={(prod) => setSelectedProduct(prod)}
         />
       )}
-      {activeTab === "quality" && <FoodQualityTab ar={ar} />}
       {activeTab === "products" && (
         <FoodProductsTab
           ar={ar}
@@ -365,72 +364,7 @@ function FoodAboutTab({
         </Reveal>
       </section>
 
-      {/* SECTION 2: Product Categories */}
-      <section className="bg-secondary/40 py-16 sm:py-24 border-y border-border/60">
-        <div className="site-container">
-          <Reveal>
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <SectionBadge title={ar ? "تصنيف المنتجات" : "Product Categories"} />
-              <h2 className="font-head text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mt-3 mb-4 text-center">
-                {ar ? "محفظة المنتجات الطبيعية والغذائية للتصدير" : "Agri-Food Portfolio for Global Markets"}
-              </h2>
-              <p className="text-sm sm:text-base text-muted-foreground">
-                {ar
-                  ? "تغطية شاملة لأغلب الفئات التصديرية الأساسية"
-                  : "Comprehensive coverage across key export categories bridging authentic Egyptian origins and verified supply channels."}
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {foodSectorsData.map((sec, idx) => {
-              return (
-                <Reveal key={sec.id} delay={idx * 0.05}>
-                  <div className="group rounded-3xl border border-white/30 bg-background/90 p-6 shadow-md backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:border-brand-green flex flex-col justify-between">
-                    <div>
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl mb-5 bg-secondary">
-                        <FoodProductIllustration
-                          categoryKey={sec.id}
-                          title={ar ? sec.nameAr : sec.nameEn}
-                          className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </div>
-
-                      <h3 className="text-center font-head text-lg sm:text-xl font-bold text-foreground mb-2 group-hover:text-brand-orange transition-colors">
-                        {ar ? sec.nameAr : sec.nameEn}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4 text-center">
-                        {ar ? sec.descAr : sec.descEn}
-                      </p>
-
-                      <ul className="space-y-1.5 mb-6 text-xs text-foreground/80">
-                        {(ar ? sec.highlightsAr : sec.highlightsEn).slice(0, 3).map((hl, hli) => (
-                          <li key={hli} className="flex items-center gap-2">
-                            <CheckCircle2 className="size-3.5 text-brand-green shrink-0" />
-                            <span className="line-clamp-1">{hl}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <Link
-                      to="/sectors/$sector"
-                      params={{ sector: "food" }}
-                      search={{ tab: "products" }}
-                      className="inline-flex items-center justify-between rounded-2xl bg-brand-green px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-orange transition-all duration-300"
-                    >
-                      <span>{ar ? "استعراض الأصناف والمواصفات" : "View Items & Specs"}</span>
-                      <ChevronRight className="size-4 rtl:rotate-180" />
-                    </Link>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* DETAILED SPECIALIZED SECTORS (Transferred from ?tab=sectors) */}
+      {/* UNIFIED SECTION 2: Export Agri-Food Portfolio & Specialized Sectors (Merged without duplication) */}
       <FoodSectorsTab ar={ar} />
 
       {/* SECTION 3: Our Supply Capabilities */}
@@ -906,7 +840,7 @@ function FoodAboutTab({
                   <div>
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl mb-4 bg-secondary">
                       <FoodProductIllustration
-                        categoryKey={prod.sectorId || prod.id}
+                        categoryKey={prod.category || prod.id}
                         title={ar ? prod.nameAr : prod.nameEn}
                         className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
@@ -942,6 +876,9 @@ function FoodAboutTab({
         </div>
       </section>
 
+      {/* QUALITY SECTION (Merged from ?tab=quality into Overview / About) */}
+      <FoodQualityTab ar={ar} embedded />
+
       {/* Sector Contact Section */}
       <div className="site-container pb-20">
         <SectorContactSection ar={ar} sector="food" />
@@ -955,17 +892,18 @@ function FoodAboutTab({
 // ============================================================================
 function FoodSectorsTab({ ar }: { ar: boolean }) {
   return (
-    <section id="sectors" className="site-container py-16 sm:py-24 scroll-mt-24">
+    <section id="sectors" className="bg-secondary/40 border-y border-border/60 py-16 sm:py-24 scroll-mt-24">
+      <div className="site-container">
       <Reveal>
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <SectionBadge title={ar ? "قطاعاتنا التخصصية" : "Our Specialized Sectors"} />
+          <SectionBadge title={ar ? "تصنيف المنتجات · قطاعاتنا التخصصية" : "Product Categories · Specialized Sectors"} />
           <h2 className="font-head text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mt-3 mb-4 text-center">
-            {ar ? "قطاعات التوريد الطبيعي والزراعي المتكاملة" : "Integrated Natural & Agri-Food Sectors"}
+            {ar ? "محفظة المنتجات الطبيعية والغذائية للتصدير — قطاعاتنا التخصصية" : "Export Agri-Food Portfolio — Our Specialized Sectors"}
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
             {ar
-              ? "7 قطاعات إنتاجية مستقلة ومتكاملة تلبي معايير التصدير والتصنيع الدولية."
-              : "7 dedicated production sectors engineered to satisfy international processing and export benchmarks."}
+              ? "تغطية شاملة لـ 7 قطاعات إنتاجية وتصديرية متكاملة لأغلب الفئات الأساسية تلبي معايير التصدير والتصنيع الدولية."
+              : "Comprehensive coverage across 7 dedicated production and export sectors bridging authentic Egyptian origins and international benchmarks."}
           </p>
         </div>
       </Reveal>
@@ -1023,7 +961,7 @@ function FoodSectorsTab({ ar }: { ar: boolean }) {
                         search={{ tab: "products" }}
                         className="inline-flex items-center gap-2 rounded-full bg-brand-green px-6 py-2.5 text-xs font-bold text-white hover:bg-brand-orange transition-all"
                       >
-                        <span>{ar ? "تصفح منتجات هذا القطاع" : "Browse Category Products"}</span>
+                        <span>{ar ? "استعراض الأصناف والمواصفات" : "View Items & Specs"}</span>
                         <ArrowRight className="size-3.5 rtl:rotate-180" />
                       </Link>
                       <Link
@@ -1052,6 +990,7 @@ function FoodSectorsTab({ ar }: { ar: boolean }) {
             </Reveal>
           );
         })}
+      </div>
       </div>
     </section>
   );
@@ -1170,7 +1109,7 @@ function FoodProductsTab({
               <div>
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl mb-4 bg-secondary">
                   <FoodProductIllustration
-                    categoryKey={prod.sectorId || prod.id}
+                    categoryKey={prod.category || prod.id}
                     title={ar ? prod.nameAr : prod.nameEn}
                     className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -2547,11 +2486,11 @@ function ProductDossierDialog({
 
         <div className="space-y-6">
           {/* Image and Highlights Banner */}
-          <div className="relative aspect-[16/8] w-full overflow-hidden rounded-2xl bg-secondary">
+          <div className="relative h-48 sm:h-56 w-full shrink-0 overflow-hidden rounded-2xl bg-secondary">
             <FoodProductIllustration
-              categoryKey={product.sectorId || product.id}
+              categoryKey={product.category || product.id}
               title={ar ? product.nameAr : product.nameEn}
-              className="size-full object-cover"
+              className="block size-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             <div className="absolute bottom-3 start-3 end-3 flex items-center justify-between text-white text-xs">

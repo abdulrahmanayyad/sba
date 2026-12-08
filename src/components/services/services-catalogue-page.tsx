@@ -373,12 +373,12 @@ export function ServicesCataloguePage() {
               </DialogHeader>
 
               {/* Service Hero Editorial Illustration */}
-              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-secondary my-4">
+              <div className="relative h-48 sm:h-56 w-full shrink-0 overflow-hidden rounded-2xl bg-secondary my-4">
                 <ServiceIllustration
                   serviceId={activeServiceDetail.id}
                   sector={activeServiceDetail.sector}
                   title={ar ? activeServiceDetail.nameAr : activeServiceDetail.nameEn}
-                  className="size-full object-cover"
+                  className="block size-full object-cover"
                 />
               </div>
 

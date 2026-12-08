@@ -46,9 +46,10 @@ function SectionBadge({ title }: { title: string }) {
 
 interface FoodQualityTabProps {
   ar: boolean;
+  embedded?: boolean;
 }
 
-export function FoodQualityTab({ ar }: FoodQualityTabProps) {
+export function FoodQualityTab({ ar, embedded = false }: FoodQualityTabProps) {
   // State for Section 05: Product Handling Category Switcher
   const [activeHandlingCategory, setActiveHandlingCategory] = useState<number>(0);
 
@@ -622,11 +623,11 @@ export function FoodQualityTab({ ar }: FoodQualityTabProps) {
   ];
 
   return (
-    <div className="w-full">
+    <div id="quality" className={cn("w-full scroll-mt-24", embedded && "border-t border-border/60")}>
       {/* =========================================================================
           SECTION 01 — QUALITY PHILOSOPHY (فلسفة الجودة)
       ========================================================================= */}
-      <section className="site-container pt-28 sm:pt-36 pb-16">
+      <section className={cn("site-container pb-16", embedded ? "pt-16 sm:pt-24" : "pt-28 sm:pt-36")}>
         <Reveal>
           <div className="text-center mb-4">
             <SectionBadge title={ar ? "الجودة" : "Quality"} />
@@ -634,9 +635,15 @@ export function FoodQualityTab({ ar }: FoodQualityTabProps) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <h1 className="font-head text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mb-6 max-w-4xl mx-auto text-center leading-tight">
-            {ar ? "الجودة تبدأ من المصدر" : "Quality Begins at the Source"}
-          </h1>
+          {embedded ? (
+            <h2 className="font-head text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mb-6 max-w-4xl mx-auto text-center leading-tight">
+              {ar ? "الجودة تبدأ من المصدر" : "Quality Begins at the Source"}
+            </h2>
+          ) : (
+            <h1 className="font-head text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mb-6 max-w-4xl mx-auto text-center leading-tight">
+              {ar ? "الجودة تبدأ من المصدر" : "Quality Begins at the Source"}
+            </h1>
+          )}
         </Reveal>
 
         <Reveal delay={0.15}>

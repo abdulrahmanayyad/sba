@@ -303,7 +303,7 @@ export function SectorHeader({
                   to="/sectors/$sector"
                   params={{ sector: "food" }}
                   search={{ tab: "about" }}
-                  className={cn(navPill, (activeTab === "sectors" || activeTab === "about") && "!text-brand-orange bg-white/40 shadow-sm")}
+                  className={cn(navPill, (activeTab === "sectors" || activeTab === "about" || activeTab === "quality") && "!text-brand-orange bg-white/40 shadow-sm")}
                 >
                   {ar ? "نظرة عامة" : "Overview"}
                 </Link>
@@ -311,10 +311,10 @@ export function SectorHeader({
                 <Link
                   to="/sectors/$sector"
                   params={{ sector: "food" }}
-                  search={{ tab: "quality" }}
-                  className={cn(navPill, activeTab === "quality" && "!text-brand-orange bg-white/40 shadow-sm")}
+                  search={{ tab: "products" }}
+                  className={cn(navPill, activeTab === "products" && "!text-brand-orange bg-white/40 shadow-sm")}
                 >
-                  {ar ? "الجودة" : "Quality"}
+                  {ar ? "المنتجات" : "Products"}
                 </Link>
 
                 <Link
@@ -702,18 +702,18 @@ export function SectorHeader({
                       params={{ sector: "food" }}
                       search={{ tab: "about" }}
                       onClick={() => setMenuOpen(false)}
-                      className={cn(mobileLinkStyle, (activeTab === "sectors" || activeTab === "about") && "!text-brand-orange bg-white/40")}
+                      className={cn(mobileLinkStyle, (activeTab === "sectors" || activeTab === "about" || activeTab === "quality") && "!text-brand-orange bg-white/40")}
                     >
                       {ar ? "نظرة عامة" : "Overview"}
                     </Link>
                     <Link
                       to="/sectors/$sector"
                       params={{ sector: "food" }}
-                      search={{ tab: "quality" }}
+                      search={{ tab: "products" }}
                       onClick={() => setMenuOpen(false)}
-                      className={cn(mobileLinkStyle, activeTab === "quality" && "!text-brand-orange bg-white/40")}
+                      className={cn(mobileLinkStyle, activeTab === "products" && "!text-brand-orange bg-white/40")}
                     >
-                      {ar ? "الجودة" : "Quality"}
+                      {ar ? "المنتجات" : "Products"}
                     </Link>
                     <Link
                       to="/sectors/$sector"
